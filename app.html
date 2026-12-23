@@ -116,6 +116,8 @@ mark{background:color-mix(in srgb,var(--acc) 28%,transparent);color:inherit;bord
 .blk h3{font-size:13px;color:var(--soft);font-weight:600;margin:0 0 6px}
 .blk p{margin:0;font-size:17px}
 .blk.f p{font-weight:600}
+.blk:not(.f) .lk{font-weight:500}
+.face .lk{font-weight:inherit}
 .lk{border:0;background:none;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 .lkhint{display:block;color:var(--soft);font-size:12px;margin-top:8px}
 .sback{border:0;background:var(--fill);color:var(--acc);border-radius:16px;height:32px;padding:0 12px;font-size:15px;font-weight:500;margin:2px 0 6px;cursor:pointer}
@@ -297,6 +299,7 @@ const TERMS=[['средние активы','Средние активы'],['с�
 ['RWA','Взвешенные по риску активы'],['ROA','Рентабельность активов'],['ROE','Рентабельность капитала'],['CoE','Стоимость капитала'],['EL','Ожидаемые потери'],
 ['PD','Вероятность дефолта'],['LGD','Доля потерь при дефолте'],['EAD','Сумма под риском при дефолте'],['CAC','Стоимость привлечения клиента'],['Н1','Достаточность собственных средств']];
 const NAMEIDX=new Map(D.map((r,i)=>[r[0],i]));
+for(const r of D){const ab=r[1];if(ab!=='—'&&!ab.includes('/')&&!TERMS.some(t=>t[0].toLowerCase()===ab.toLowerCase()))TERMS.push([ab,r[0]])}
 for(const t of TERMS)if(!NAMEIDX.has(t[1]))console.warn('term target missing',t);
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const TERM_RE=new RegExp('(?<![\\p{L}\\p{N}])('+[...TERMS].sort((a,b)=>b[0].length-a[0].length).map(t=>reEsc(t[0])).join('|')+')(?![\\p{L}\\p{N}])','giu');
@@ -334,14 +337,14 @@ const drawList=()=>{
 };
 const drawFav=()=>{const a=items.filter(it=>favs.has(it.id)).sort((x,y)=>x.name.localeCompare(y.name,'ru'));$('favList').innerHTML=a.length?`<div class="group" style="margin-right:16px">${a.map(it=>row(it,'')).join('')}</div>`:'<p class="empty">Здесь появятся показатели, отмеченные звёздочкой.<br>Откройте любой показатель и нажмите «В избранное».</p>'};
 
-const open=id=>{cur=items[id];const prev=stack.length?items[stack.at(-1)]:null;$('sbody').innerHTML=`${prev?`<button type="button" class="sback" id="sback">‹ ${esc(prev.ab||prev.name)}</button>`:''}${cur.ab?`<div class="sabbr">${esc(cur.ab)}</div>`:''}<h2 class="sname" id="sName2">${esc(cur.name)}</h2>${cur.full?`<p class="sfull">${esc(cur.full)}</p>`:''}<span class="tag">${esc(cur.g)}</span><div class="blk"><h3>Что показывает</h3><p>${esc(cur.ex)}</p></div><div class="blk f"><h3>Формула</h3><p>${linkify(cur.f,cur.id,esc,(t,x)=>`<button type="button" class="lk" data-to="${t}">${x}</button>`)}</p>${cur.f.match(TERM_RE)?'<small class="lkhint">Нажмите на подчёркнутый показатель, чтобы открыть его</small>':''}</div>`;$('sheet').scrollTop=0;setFavBtn();$('dim').classList.add('on');$('sheet').classList.add('on');$('close').focus()};
+const open=id=>{cur=items[id];const prev=stack.length?items[stack.at(-1)]:null;$('sbody').innerHTML=`${prev?`<button type="button" class="sback" id="sback">‹ ${esc(prev.ab||prev.name)}</button>`:''}${cur.ab?`<div class="sabbr">${esc(cur.ab)}</div>`:''}<h2 class="sname" id="sName2">${esc(cur.name)}</h2>${cur.full?`<p class="sfull">${esc(cur.full)}</p>`:''}<span class="tag">${esc(cur.g)}</span><div class="blk"><h3>Что показывает</h3><p>${linkify(cur.ex,cur.id,esc,(t,x)=>`<button type="button" class="lk" data-to="${t}">${x}</button>`)}</p></div><div class="blk f"><h3>Формула</h3><p>${linkify(cur.f,cur.id,esc,(t,x)=>`<button type="button" class="lk" data-to="${t}">${x}</button>`)}</p>${cur.f.match(TERM_RE)||cur.ex.match(TERM_RE)?'<small class="lkhint">Подчёркнутые показатели — ссылки на их карточки</small>':''}</div>`;$('sheet').scrollTop=0;setFavBtn();$('dim').classList.add('on');$('sheet').classList.add('on');$('close').focus()};
 const close=()=>{stack=[];$('dim').classList.remove('on');$('sheet').classList.remove('on')};
 const setFavBtn=()=>{const on=favs.has(cur.id);$('fav').textContent=on?'★ В избранном':'☆ В избранное';$('fav').setAttribute('aria-pressed',on)};
 $('fav').addEventListener('click',()=>{favs.has(cur.id)?favs.delete(cur.id):favs.add(cur.id);save('kpiAppFav',[...favs]);setFavBtn();drawList();drawFav()});
 $('close').addEventListener('click',close);$('dim').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cur.f);$('copy').textContent='Скопировано'}catch(e){$('copy').textContent='Не удалось скопировать'}setTimeout(()=>$('copy').textContent='Скопировать формулу',1400)});
-document.addEventListener('click',e=>{const l=e.target.closest('.lk');if(l){stack.push(cur.id);open(Number(l.dataset.to));return}if(e.target.closest('#sback')){open(stack.pop());return}const r=e.target.closest('.row');if(r)open(Number(r.dataset.id));const b=e.target.closest('.idx button');if(b){const el=$('s-'+b.dataset.l);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const l=e.target.closest('.lk');if(l){if($('sheet').classList.contains('on'))stack.push(cur.id);else stack=[];open(Number(l.dataset.to));return}if(e.target.closest('#sback')){open(stack.pop());return}const r=e.target.closest('.row');if(r)open(Number(r.dataset.id));const b=e.target.closest('.idx button');if(b){const el=$('s-'+b.dataset.l);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})}});
 $('q').addEventListener('input',drawList);
 $('sName').addEventListener('click',()=>{mode='name';save('kpiAppSort',mode);drawList()});
 $('sAbbr').addEventListener('click',()=>{mode='abbr';save('kpiAppSort',mode);drawList()});
@@ -356,11 +359,11 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const buildDeck=()=>{deck=shuffle(items.filter(it=>it.ab&&(deckG==='Все'||it.g===deckG)));known=0;$('chips').innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===deckG}" data-g="${esc(g)}">${esc(g)}</button>`).join('');drawCard()};
 const drawCard=()=>{const c=$('card');c.classList.remove('flip');const it=deck[0];
  if(!it){$('front').innerHTML='<div class="big">Готово</div><div class="hint">Все карточки этого раздела пройдены. Коснитесь, чтобы начать заново.</div>';$('back').innerHTML='';}
- else{$('front').innerHTML=`<div class="big">${esc(it.ab)}</div><div class="hint">${esc(it.g)} · коснитесь, чтобы проверить</div>`;$('back').innerHTML=`<h2>${esc(it.name)}</h2>${it.full?`<div class="full">${esc(it.full)}</div>`:''}<p>${esc(it.ex)}</p><div class="fx">${esc(it.f)}</div>`}
+ else{$('front').innerHTML=`<div class="big">${esc(it.ab)}</div><div class="hint">${esc(it.g)} · коснитесь, чтобы проверить</div>`;$('back').innerHTML=`<h2>${esc(it.name)}</h2>${it.full?`<div class="full">${esc(it.full)}</div>`:''}<p>${linkify(it.ex,it.id,esc,(t,x)=>`<button type="button" class="lk" data-to="${t}">${x}</button>`)}</p><div class="fx">${linkify(it.f,it.id,esc,(t,x)=>`<button type="button" class="lk" data-to="${t}">${x}</button>`)}</div>`}
  $('pLeft').textContent='Осталось: '+deck.length;$('pKnown').textContent='Знаю: '+known;
  $('know').disabled=$('again').disabled=!it};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){deckG=b.dataset.g;buildDeck()}});
-const flip=()=>{if(!deck.length){buildDeck();return}$('card').classList.toggle('flip')};
+const flip=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('.lk'))return;if(!deck.length){buildDeck();return}$('card').classList.toggle('flip')};
 $('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
 $('know').addEventListener('click',()=>{deck.shift();known++;drawCard()});
 $('again').addEventListener('click',()=>{deck.push(deck.shift());drawCard()});

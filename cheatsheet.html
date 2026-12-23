@@ -232,6 +232,7 @@ const TERMS=[['средние активы','Средние активы'],['с�
 ['RWA','Взвешенные по риску активы'],['ROA','Рентабельность активов'],['ROE','Рентабельность капитала'],['CoE','Стоимость капитала'],['EL','Ожидаемые потери'],
 ['PD','Вероятность дефолта'],['LGD','Доля потерь при дефолте'],['EAD','Сумма под риском при дефолте'],['CAC','Стоимость привлечения клиента'],['Н1','Достаточность собственных средств']];
 const NAMEIDX=new Map(D.map((r,i)=>[r[0],i]));
+for(const r of D){const ab=r[1];if(ab!=='—'&&!ab.includes('/')&&!TERMS.some(t=>t[0].toLowerCase()===ab.toLowerCase()))TERMS.push([ab,r[0]])}
 for(const t of TERMS)if(!NAMEIDX.has(t[1]))console.warn('term target missing',t);
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const TERM_RE=new RegExp('(?<![\\p{L}\\p{N}])('+[...TERMS].sort((a,b)=>b[0].length-a[0].length).map(t=>reEsc(t[0])).join('|')+')(?![\\p{L}\\p{N}])','giu');

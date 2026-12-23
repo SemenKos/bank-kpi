@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка по KPI банка</title>
+<meta name="claude:search" content="Алфавитная шпаргалка по ключевым показателям банка: название, аббревиатура с полной расшифровкой, короткое объяснение и формула для каждого KPI — от ROE и NIM до нормативов ЦБ Н1.0–Н25, EVA и RAROC. Есть поиск по названию и аббревиатуре, алфавитный указатель и переключатель сортировки. Похоже на глоссарий или справочник терминов банковской аналитики.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--soft:light-dark(#3d5a66,#9dbcc8);--card:light-dark(#ffffff,#0c3142);--line:light-dark(#b9d9e4,#1f4d60);--hot:#ff2e7e;--band:light-dark(#06222e,#dff1f7);--onband:light-dark(#dff1f7,#06222e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+html{scroll-padding-top:150px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 20px}
+header h1{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+header p{margin:0;color:var(--soft);max-width:64ch}
+header a{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{flex:1 1 260px;height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:16px Inter,sans-serif}
+.seg{display:flex;background:var(--card);border-radius:24px;padding:4px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--onband)}
+.abc{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.abc a{min-width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font:600 14px "Space Grotesk",sans-serif}
+.count{font-size:13px;color:var(--soft);margin-left:auto}
+@media(max-width:700px){.bar{position:static}html{scroll-padding-top:16px}}
+</style>
+<header class="wrap">
+  <h1>Шпаргалка по KPI банка</h1>
+  <p>Все показатели из <a href="material.html">учебного материала</a> по алфавиту: название, аббревиатура с расшифровкой, смысл одной фразой и формула. Буква «Н» в нормативах ЦБ означает «норматив». Ищите по-русски или по аббревиатуре.</p>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Поиск: ROE, маржа, Н6…" aria-label="Поиск показателя" autocomplete="off">
+    <div class="seg" role="group" aria-label="Сортировка">
+      <button type="button" id="byName" aria-pressed="true">По названию</button>
+      <button type="button" id="byAbbr" aria-pressed="false">По аббревиатуре</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+  <nav class="abc" id="abc" aria-label="Алфавитный указатель"></nav>
+</div></div>
+
+<style>
+main{padding:8px 0 48px}
+.letter{font:600 28px "Space Grotesk",sans-serif;color:var(--hot);margin:28px 0 10px}
+.head,.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.4fr);gap:20px}
+.head{font-size:13px;color:var(--soft);font-weight:600;padding:16px 18px 0}
+.item{background:var(--card);border-radius:12px;padding:14px 18px;margin-bottom:8px;align-items:start}
+.name{font-weight:600}
+.ab{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:12px;background:var(--band);color:var(--onband);font:600 14px "Space Grotesk",sans-serif}
+.ex{color:var(--soft);font-size:15px}
+.full{margin-top:6px;font-size:13px;line-height:1.4;color:var(--soft)}
+.f{font:500 15px/1.45 "Space Grotesk",sans-serif;border-left:3px solid var(--hot);padding-left:12px}
+.empty{padding:40px 0;color:var(--soft)}
+mark{background:color-mix(in srgb,var(--hot) 30%,transparent);color:inherit;border-radius:3px}
+@media(max-width:760px){.head{display:none}.item{grid-template-columns:minmax(0,1fr);gap:8px}}
+footer{padding:20px 0 40px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+<main class="wrap">
+  <div class="head"><div>Название, аббревиатура и расшифровка</div><div>Что показывает</div><div>Формула</div></div>
+  <div id="list"></div>
+</main>
+<footer class="wrap"><p>Нормативы Н1.0–Н29 — требования Банка России. Пороги вроде «CIR ниже 40%» — рыночные ориентиры, а не требования ЦБ. Данные на декабрь 2026.</p></footer>
+
+<script>
+{
+const D=[
+['Активные клиенты','—','Клиенты, которые реально пользуются банком; с них банк зарабатывает.','Клиенты хотя бы с одной операцией за 30 или 90 дней'],
+['Антициклическая надбавка','CCyB','Буфер капитала, который ЦБ повышает при перегреве кредитования. В 2026 году — 0,5%.','Требование к Н1 += надбавка × RWA'],
+['Взвешенные по риску активы','RWA','Активы с поправкой на риск: рискованный кредит весит больше гособлигации. Знаменатель нормативов капитала.','Σ (актив × коэффициент риска)'],
+['Вероятность дефолта','PD','Шанс, что заёмщик перестанет платить в течение года.','Дефолты за год / заёмщики на начало года'],
+['Доля выдач с высоким ПДН','ПДН','Доля кредитов людям, у которых платежи съедают больше 50% или 80% дохода. Ограничена лимитами ЦБ.','Выдачи с ПДН > 50% (80%) / все выдачи'],
+['Доля комиссионных доходов','Fee ratio','Насколько банк зарабатывает на услугах, а не на процентах.','Чистый комиссионный доход / операционный доход'],
+['Доля проблемных кредитов','NPL','Доля кредитов, по которым платят с опозданием 90+ дней или признаны обесцененными.','Кредиты с просрочкой 90+ (стадия 3) / кредитный портфель'],
+['Доля текущих счетов','CASA','Доля почти бесплатных денег — остатков на текущих и карточных счетах.','Остатки на текущих и карточных счетах / средства клиентов'],
+['Доля потерь при дефолте','LGD','Какую часть долга банк потеряет, если заёмщик не заплатит, с учётом залога.','1 − взыскано / сумма под риском'],
+['Доход на клиента','ARPU','Сколько в среднем приносит один активный клиент.','Операционный доход / число активных клиентов'],
+['Доходность с поправкой на риск','RAROC','Окупает ли сделка или клиент капитал, отложенный под риск. Сравнивают с CoE.','(Доходы − расходы − EL) / экономический капитал'],
+['Достаточность базового капитала','Н1.1','Самая надёжная часть капитала к рисковым активам. Минимум 4,5%.','Базовый капитал / RWA × 100%'],
+['Достаточность основного капитала','Н1.2','Базовый капитал плюс бессрочные субординированные инструменты. Минимум 6%.','Основной капитал / RWA × 100%'],
+['Достаточность собственных средств','Н1.0','Главный норматив капитала: подушка против убытков. Минимум 8% плюс надбавки.','Собственный капитал / RWA × 100%'],
+['Долгосрочная ликвидность','Н4','Не финансирует ли банк длинные кредиты короткими деньгами. Максимум 120%.','Кредиты > 1 года / (капитал + обязательства > 1 года) × 100%'],
+['Индекс лояльности','NPS','Готовность клиентов рекомендовать банк.','% промоутеров (9–10) − % критиков (0–6)'],
+['Конверсия воронки','—','Сколько заявок доходит до выдачи кредита.','Выданные кредиты / заявки'],
+['Концентрация портфеля','Top-20','Зависимость от нескольких крупных заёмщиков.','Кредиты 20 крупнейших заёмщиков / корпоративный портфель'],
+['Коэффициент перехода просрочки','Roll rate','Какая доля просрочки «перекатывается» в следующую, более тяжёлую корзину.','Кредиты в корзине N+1 сейчас / кредиты в корзине N месяц назад'],
+['Коэффициент покрытия ликвидностью','LCR','Хватит ли ликвидных активов на 30 дней стресса. Для системно значимых банков (Н26/Н27), минимум 100%.','Высококачественные ликвидные активы / чистый отток за 30 дней'],
+['Коэффициент чистого стабильного фондирования','NSFR','Устойчивость пассивов на горизонте года. Для системно значимых банков (Н28/Н29), минимум 100%.','Доступное стабильное фондирование / требуемое стабильное фондирование'],
+['Кредиты к депозитам','LTD','Хватает ли своих депозитов на кредиты. Норма около 80–100%.','Кредиты клиентам / депозиты клиентов'],
+['Максимальный риск на заёмщика','Н6','Риск на одного заёмщика или группу. Максимум 25% капитала.','Требования к заёмщику (группе) / капитал × 100%'],
+['Максимальный риск на связанных лиц','Н25','Риск на лиц, связанных с банком. Максимум 20% капитала.','Требования к связанным лицам / капитал × 100%'],
+['Мгновенная ликвидность','Н2','Хватит ли денег на выплаты сегодня. Минимум 15%.','Высоколиквидные активы / обязательства до востребования × 100%'],
+['Надбавка за системную значимость','D-SIB','Дополнительный капитал для крупнейших банков. 1% RWA.','Требование к Н1 += 1% × RWA'],
+['Надбавка поддержания достаточности капитала','CCB','Постоянный буфер сверх минимума. Нарушение запрещает дивиденды и бонусы.','Требование к Н1 += 2,5% × RWA'],
+['Невнесение первого платежа','FPD','Ранний сигнал мошенничества и ошибок скоринга — виден за 1–2 месяца.','Кредиты без первого платежа / выданные кредиты'],
+['Ожидаемые потери','EL','Сколько банк в среднем потеряет по кредиту за год.','PD × LGD × EAD'],
+['Одобряемость','Approval rate','Баланс между ростом и риском в рознице.','Одобренные заявки / все заявки'],
+['Отношение расходов к доходам','CIR','Сколько копеек с рубля дохода уходит на содержание банка. Ниже 40% — отлично.','Операционные расходы / операционный доход'],
+['Отток клиентов','Churn','Скорость, с которой уходят клиенты.','Ушедшие за период / клиенты на начало периода'],
+['Ежемесячно (ежедневно) активные пользователи','MAU / DAU','Пульс мобильного приложения. DAU/MAU выше 40% — привычка.','Уникальные пользователи за месяц / за день'],
+['Пожизненная ценность клиента','LTV','Весь доход от клиента за время жизни в банке. Должен быть ≥ 3 × CAC.','Доход на клиента в год × срок жизни клиента (лет)'],
+['Покрытие резервами','Coverage','Готов ли банк к списанию плохих долгов. Норма — от 100%.','Резервы / проблемные кредиты'],
+['Продуктов на клиента','Cross-sell','Сколько продуктов держит клиент. С 3+ продуктами клиенты реже уходят.','Активные продукты / клиенты'],
+['Просрочка по поколениям','Vintage','Качество выдач каждого месяца без искажения от роста портфеля.','Просроченные кредиты поколения / выдачи этого поколения'],
+['Рентабельность активов','ROA','Как работает каждый рубль баланса. Обычно 1–2,5%.','Чистая прибыль / средние активы'],
+['Рентабельность капитала','ROE','Доходность для акционеров. Сильные банки — 20%+.','Чистая прибыль / средний собственный капитал = ROA × активы / капитал'],
+['Рентабельность взвешенных по риску активов','RORWA','Прибыль на рубль рисковых активов. Сравнивает бизнесы с разным риском.','Чистая прибыль / RWA'],
+['Срок принятия решения','Time-to-yes','Скорость ответа клиенту. В МСБ решает, к кому он уйдёт.','Дни от заявки до решения по кредиту'],
+['Стоимость капитала','CoE','Доходность, которую акционеры требуют за риск: планка для ROE.','Ставка ОФЗ + премия за риск акций'],
+['Стоимость привлечения клиента','CAC','Сколько стоит один новый клиент.','Расходы на привлечение / новые клиенты'],
+['Стоимость риска','CoR','Какую долю портфеля «съедают» потери за год. Обычно 1–2%.','Расходы на резервы за год / средний кредитный портфель'],
+['Стоимость фондирования','CoF','Сколько банк платит за привлечённые деньги.','Процентные расходы / средние процентные обязательства'],
+['Сумма под риском при дефолте','EAD','Сколько банк должен получить с заёмщика на момент дефолта, включая лимиты.','Остаток долга + ожидаемая выборка неиспользованного лимита'],
+['Текущая ликвидность','Н3','Хватит ли денег на выплаты в ближайший месяц. Минимум 50%.','Ликвидные активы / обязательства до 30 дней × 100%'],
+['Транзакционный доход','—','Доход корпоративного блока без затрат капитала: расчёты, эквайринг, ВЭД, валюта.','Комиссии по транзакциям / операционный доход блока'],
+['Трансфертное ценообразование','FTP','Внутренние ставки, по которым казначейство «покупает» и «продаёт» деньги блокам. Делит маржу честно.','Маржа блока = ставка клиента − FTP-ставка'],
+['Финансовый рычаг','Н1.4','Капитал ко всем активам без учёта риска. Минимум 3%.','Основной капитал / все активы и внебаланс × 100%'],
+['Чистая процентная маржа','NIM','Разница между ставками по кредитам и депозитам — основа выручки. Обычно 3–6%.','Чистый процентный доход / средние процентные активы'],
+['Экономическая добавленная стоимость','EVA','Прибыль сверх «арендной платы» акционерам за капитал. Минус — банк разрушает стоимость.','Чистая прибыль − капитал × CoE = (ROE − CoE) × капитал'],
+['Экономический капитал','EC','Капитал, который нужен, чтобы пережить неожиданные потери; знаменатель RAROC.','Оценка неожиданных потерь по внутренней модели банка']
+];
+const X={
+'CCyB':'Countercyclical Capital Buffer — антициклический буфер капитала',
+'RWA':'Risk-Weighted Assets — активы, взвешенные по риску',
+'PD':'Probability of Default — вероятность дефолта',
+'ПДН':'Показатель долговой нагрузки: ежемесячные платежи по всем кредитам / ежемесячный доход',
+'Fee ratio':'Fee Income Ratio — доля комиссионного дохода',
+'NPL':'Non-Performing Loans — неработающие (проблемные) кредиты',
+'CASA':'Current Account and Savings Account — текущие и сберегательные счета',
+'LGD':'Loss Given Default — потери при дефолте',
+'ARPU':'Average Revenue Per User — средний доход на клиента',
+'RAROC':'Risk-Adjusted Return on Capital — доходность капитала с поправкой на риск',
+'Н1.1':'Норматив достаточности базового капитала (Н — норматив Банка России)',
+'Н1.2':'Норматив достаточности основного капитала',
+'Н1.0':'Норматив достаточности собственных средств (капитала)',
+'Н4':'Норматив долгосрочной ликвидности',
+'NPS':'Net Promoter Score — индекс потребительской лояльности',
+'Top-20':'Двадцать крупнейших заёмщиков банка',
+'Roll rate':'Roll rate — коэффициент «перекатывания» (roll — катиться)',
+'LCR':'Liquidity Coverage Ratio — коэффициент покрытия ликвидностью. В России — норматив краткосрочной ликвидности: Н26 для банковской группы, Н27 для банка',
+'NSFR':'Net Stable Funding Ratio — коэффициент чистого стабильного фондирования. В России — норматив структурной ликвидности: Н28 для банковской группы, Н29 для банка',
+'LTD':'Loan-to-Deposit ratio — отношение кредитов к депозитам',
+'Н6':'Норматив максимального размера риска на одного заёмщика или группу связанных заёмщиков',
+'Н25':'Норматив максимального размера риска на связанное с банком лицо (группу связанных с банком лиц)',
+'Н2':'Норматив мгновенной ликвидности',
+'D-SIB':'Domestic Systemically Important Bank — системно значимый банк (в России СЗКО — системно значимая кредитная организация)',
+'CCB':'Capital Conservation Buffer — буфер поддержания (консервации) капитала',
+'FPD':'First Payment Default — дефолт по первому платежу (SPD — по второму, Second Payment Default)',
+'EL':'Expected Loss — ожидаемые потери',
+'Approval rate':'Approval rate — уровень одобрения заявок',
+'CIR':'Cost-to-Income Ratio — отношение расходов к доходам',
+'Churn':'Churn rate — коэффициент оттока клиентов',
+'MAU / DAU':'Monthly Active Users / Daily Active Users — активные пользователи за месяц / за день',
+'LTV':'Lifetime Value (или CLV, Customer Lifetime Value) — пожизненная ценность клиента. Не путать с LTV в ипотеке: Loan-to-Value — отношение кредита к стоимости залога',
+'Coverage':'NPL Coverage Ratio — коэффициент покрытия проблемных кредитов резервами',
+'Cross-sell':'Cross-selling — перекрёстные продажи',
+'Vintage':'Vintage analysis — анализ по поколениям выдач (vintage — урожай определённого года)',
+'ROA':'Return on Assets — рентабельность (доходность) активов',
+'ROE':'Return on Equity — рентабельность собственного капитала',
+'RORWA':'Return on Risk-Weighted Assets — рентабельность активов, взвешенных по риску',
+'Time-to-yes':'Time-to-yes — время до положительного решения («до да»)',
+'CoE':'Cost of Equity — стоимость собственного капитала',
+'CAC':'Customer Acquisition Cost — стоимость привлечения клиента',
+'CoR':'Cost of Risk — стоимость риска',
+'CoF':'Cost of Funds — стоимость фондирования',
+'EAD':'Exposure at Default — сумма под риском на момент дефолта',
+'Н3':'Норматив текущей ликвидности',
+'FTP':'Funds Transfer Pricing — трансфертное ценообразование фондирования',
+'Н1.4':'Норматив финансового рычага (leverage ratio)',
+'NIM':'Net Interest Margin — чистая процентная маржа',
+'EVA':'Economic Value Added — экономическая добавленная стоимость',
+'EC':'Economic Capital — экономический капитал'
+};
+for(const r of D)r.push(X[r[1]]||'');
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode='name';
+const key=r=>mode==='name'?r[0]:(r[1]==='—'?r[0]:r[1]);
+const first=s=>{const c=s.trim().charAt(0).toUpperCase();return /[0-9]/.test(c)?'#':c};
+const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);if(i<0)return e;return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const draw=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const rows=D.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).sort((a,b)=>key(a).localeCompare(key(b),'ru',{sensitivity:'base'}));
+ const groups=[];for(const r of rows){const L=first(key(r));let g=groups.at(-1);if(!g||g.L!==L){g={L,items:[]};groups.push(g)}g.items.push(r)}
+ $('list').innerHTML=groups.length?groups.map(g=>`<h2 class="letter" id="l-${g.L.charCodeAt(0)}">${esc(g.L)}</h2>`+g.items.map(r=>`<div class="item"><div><div class="name">${hl(r[0],q)}</div>${r[1]!=='—'?`<span class="ab">${hl(r[1],q)}</span>`:''}${r[4]?`<div class="full">${hl(r[4],q)}</div>`:''}</div><div class="ex">${hl(r[2],q)}</div><div class="f">${hl(r[3],q)}</div></div>`).join('')).join(''):'<p class="empty">Ничего не нашлось. Попробуйте другое слово или аббревиатуру.</p>';
+ $('abc').innerHTML=groups.map(g=>`<a href="#l-${g.L.charCodeAt(0)}">${esc(g.L)}</a>`).join('');
+ $('count').textContent=rows.length+' из '+D.length;
+};
+const setMode=m=>{mode=m;$('byName').setAttribute('aria-pressed',m==='name');$('byAbbr').setAttribute('aria-pressed',m==='abbr');try{localStorage.setItem('kpiSort',m)}catch(e){}draw()};
+$('q').addEventListener('input',draw);
+$('byName').addEventListener('click',()=>setMode('name'));
+$('byAbbr').addEventListener('click',()=>setMode('abbr'));
+try{const m=localStorage.getItem('kpiSort');if(m==='abbr')mode='abbr'}catch(e){}
+setMode(mode);
+}
+</script>
+</body>
+</html>

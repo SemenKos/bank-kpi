@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ключевые KPI современного банка</title>
+<meta name="claude:search" content="Обучающая страница о ключевых показателях эффективности банка: прибыльность, качество активов, капитал, ликвидность и клиентские метрики. Читатель двигает ползунки интерактивного дерева ROE и видит, как меняется рентабельность, запоминает группы показателей по картинкам-ассоциациям (урожай, корзина яблок, дамба, бак с водой, весы), изучает таблицы формул и нормативов, розничные и корпоративные показатели, EVA и RAROC с разбором по бизнес-блокам, разбирает сквозной пример и проверяет себя вопросами с ответами. Похоже на учебный конспект или шпаргалку по банковской аналитике.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--soft:light-dark(#3d5a66,#9dbcc8);--card:light-dark(#ffffff,#0c3142);--line:light-dark(#b9d9e4,#1f4d60);--hot:#ff2e7e;--band:light-dark(#06222e,#dff1f7);--onband:light-dark(#dff1f7,#06222e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+td:first-child{font-weight:600}
+b.hot,.hot{color:var(--hot)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:500}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line);padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" font-family="Inter,sans-serif"><defs>
+<symbol id="i-harvest" viewBox="0 0 200 140">
+ <path d="M10 122H190" stroke="var(--ink)" stroke-width="3"/>
+ <path d="M30 122C20 100 26 80 40 72L35 60H65L60 72C74 80 80 100 70 122Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <text x="50" y="105" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">100</text>
+ <path d="M86 96H112M104 88L113 96L104 104" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M152 122V78" stroke="var(--ink)" stroke-width="5"/>
+ <circle cx="152" cy="60" r="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <circle cx="140" cy="52" r="6" fill="var(--hot)"/><circle cx="163" cy="47" r="6" fill="var(--hot)"/><circle cx="150" cy="72" r="6" fill="var(--hot)"/><circle cx="167" cy="67" r="6" fill="var(--hot)"/>
+ <text x="152" y="18" text-anchor="middle" font-size="16" font-weight="600" fill="var(--hot)">+20</text>
+</symbol>
+<symbol id="i-apples" viewBox="0 0 200 140">
+ <path d="M18 80H134L122 126H30Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <path d="M26 97H126M30 112H122" stroke="var(--ink)" stroke-width="1.5" opacity=".4"/>
+ <circle cx="40" cy="70" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ <circle cx="68" cy="66" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ <circle cx="96" cy="70" r="13" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="92" cy="66" r="4" fill="var(--hot)"/>
+ <circle cx="122" cy="68" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ <rect x="146" y="64" width="44" height="62" rx="8" fill="var(--bg)" stroke="var(--hot)" stroke-width="3"/>
+ <rect x="142" y="54" width="52" height="11" rx="3" fill="var(--hot)"/>
+ <circle cx="168" cy="98" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ <text x="168" y="138" text-anchor="middle" font-size="11" fill="var(--hot)">резерв</text>
+</symbol>
+<symbol id="i-dam" viewBox="0 0 200 140">
+ <path d="M6 122C16 74 38 58 58 68C46 76 44 90 60 96C50 104 54 116 64 122Z" fill="var(--hot)" opacity=".85"/>
+ <text x="34" y="138" text-anchor="middle" font-size="11" fill="var(--hot)">убытки</text>
+ <rect x="72" y="88" width="116" height="34" fill="var(--ink)"/>
+ <text x="130" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">минимум 8%</text>
+ <rect x="72" y="66" width="116" height="22" fill="var(--ink)" opacity=".6"/>
+ <text x="130" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)">+2,5%</text>
+ <rect x="72" y="54" width="116" height="12" fill="var(--hot)"/>
+ <rect x="72" y="46" width="116" height="8" fill="var(--hot)" opacity=".5"/>
+ <text x="130" y="38" text-anchor="middle" font-size="11" fill="var(--ink)">надбавки 1% и 0,5%</text>
+ <path d="M4 122H196" stroke="var(--ink)" stroke-width="3"/>
+</symbol>
+<symbol id="i-tank" viewBox="0 0 200 140">
+ <text x="12" y="22" font-size="11" fill="var(--ink)">вклады</text>
+ <path d="M8 32H70V46" fill="none" stroke="var(--ink)" stroke-width="6"/>
+ <rect x="48" y="46" width="104" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <rect x="51" y="76" width="98" height="47" rx="7" fill="var(--hot)" opacity=".3"/>
+ <path d="M51 76H149" stroke="var(--hot)" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="100" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">запас воды</text>
+ <path d="M152 112H178V122" fill="none" stroke="var(--ink)" stroke-width="6"/>
+ <circle cx="178" cy="130" r="3.5" fill="var(--hot)"/><circle cx="178" cy="138" r="2.5" fill="var(--hot)"/>
+ <text x="176" y="102" text-anchor="middle" font-size="11" fill="var(--ink)">снятия</text>
+</symbol>
+<symbol id="i-scales" viewBox="0 0 200 140">
+ <path d="M100 30V124M68 124H132" stroke="var(--ink)" stroke-width="4"/>
+ <path d="M38 38L162 58" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="100" cy="48" r="6" fill="var(--hot)"/>
+ <path d="M38 38L24 70M38 38L52 70" stroke="var(--ink)" stroke-width="1.5"/>
+ <path d="M18 70Q38 84 58 70Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="31" y="56" width="14" height="14" rx="3" fill="var(--ink)"/>
+ <text x="38" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">CAC</text>
+ <path d="M162 58L146 90M162 58L178 90" stroke="var(--ink)" stroke-width="1.5"/>
+ <path d="M140 90Q162 104 184 90Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="145" y="76" width="10" height="14" rx="2" fill="var(--hot)"/><rect x="157" y="76" width="10" height="14" rx="2" fill="var(--hot)"/><rect x="169" y="76" width="10" height="14" rx="2" fill="var(--hot)"/>
+ <text x="162" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--hot)">LTV</text>
+</symbol>
+<symbol id="i-funnel" viewBox="0 0 200 140">
+ <rect x="10" y="10" width="180" height="26" rx="6" fill="var(--ink)"/><text x="100" y="27" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">заявки 100%</text>
+ <rect x="30" y="42" width="140" height="26" rx="6" fill="var(--ink)" opacity=".75"/><text x="100" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">одобрено 45%</text>
+ <rect x="50" y="74" width="100" height="26" rx="6" fill="var(--ink)" opacity=".55"/><text x="100" y="91" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">выдано 35%</text>
+ <rect x="68" y="106" width="64" height="26" rx="6" fill="var(--hot)"/><text x="100" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">FPD 1%</text>
+</symbol>
+<symbol id="i-eggs" viewBox="0 0 200 140">
+ <text x="70" y="18" text-anchor="middle" font-size="11" fill="var(--hot)">один заёмщик</text>
+ <ellipse cx="70" cy="62" rx="26" ry="34" fill="var(--hot)" opacity=".9"/>
+ <ellipse cx="112" cy="74" rx="10" ry="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <ellipse cx="134" cy="76" rx="10" ry="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <path d="M20 84H152L140 126H32Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <path d="M28 100H144M32 114H140" stroke="var(--ink)" stroke-width="1.5" opacity=".4"/>
+ <text x="174" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Н6</text>
+ <text x="174" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">≤ 25%</text>
+</symbol>
+<symbol id="i-hurdle" viewBox="0 0 200 140">
+ <rect x="28" y="41" width="34" height="81" fill="var(--ink)"/><rect x="28" y="41" width="34" height="23" fill="var(--hot)"/>
+ <rect x="83" y="76" width="34" height="46" fill="var(--ink)" opacity=".45"/>
+ <rect x="138" y="57" width="34" height="65" fill="var(--ink)"/><rect x="138" y="57" width="34" height="7" fill="var(--hot)"/>
+ <path d="M12 64H188" stroke="var(--hot)" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="188" y="30" text-anchor="end" font-size="11" font-weight="600" fill="var(--hot)">планка CoE 18%</text>
+ <path d="M12 122H188" stroke="var(--ink)" stroke-width="2"/>
+ <text x="45" y="136" text-anchor="middle" font-size="10.5" fill="var(--ink)">розница</text>
+ <text x="100" y="136" text-anchor="middle" font-size="10.5" fill="var(--ink)">корпорат.</text>
+ <text x="155" y="136" text-anchor="middle" font-size="10.5" fill="var(--ink)">банк</text>
+</symbol>
+</defs></svg>
+
+<style>
+.hero{padding-top:40px;padding-bottom:48px}
+.hero h1{font-size:clamp(34px,5.2vw,52px);max-width:18ch;margin-bottom:14px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--card);border-radius:14px;padding:20px}
+.ctl h3{font-size:18px;margin-bottom:4px}
+.ctl small{color:var(--soft);display:block;margin-bottom:14px;font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.row label{font-size:14px}
+.row output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.row input{grid-column:1/-1;width:100%;height:28px;accent-color:var(--hot)}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.reset{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tree{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:center}
+@media(max-width:560px){.tree{grid-template-columns:minmax(0,1fr)}}
+.node{background:var(--card);border-radius:12px;padding:12px 14px;border:1.5px solid var(--line)}
+.node span{display:block;font-size:13px;color:var(--soft)}
+.node strong{font:600 26px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.node.big{background:var(--band);color:var(--onband);border-color:var(--band)}
+.node.big span{color:inherit;opacity:.8}.node.big strong{font-size:clamp(28px,3.2vw,42px)}
+.mid{display:grid;gap:14px}
+.x{text-align:center;font:600 22px "Space Grotesk";color:var(--hot)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;margin-top:4px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.plus i{background:var(--ink)}.minus i{background:var(--hot)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+nav.scroll{display:flex;gap:8px;padding:12px 0;white-space:nowrap}
+nav a{padding:10px 14px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+@media(min-width:900px){nav.bar-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+</style>
+<header class="hero wrap">
+  <h1>Банк оценивают по пяти группам KPI, и все они сходятся в ROE</h1>
+  <p class="lead">Прибыльность, качество кредитов, капитал, ликвидность и клиенты. Подвигайте ползунки: так видно, как каждый показатель меняет рентабельность капитала условного «Банка Ромашка» с балансом 1 трлн ₽ и создаёт ли банк стоимость сверх платы за капитал (EVA).</p>
+  <div class="lab">
+    <div class="ctl">
+      <h3>Параметры банка за год</h3>
+      <small>Учебный пример, цифры условные. Доли — от средних активов.</small>
+      <div id="sliders"></div>
+      <button class="reset" id="reset" type="button">Вернуть пример</button>
+    </div>
+    <div>
+      <div class="tree">
+        <div class="mid">
+          <div class="node big"><span>ROE, рентабельность капитала</span><strong id="oRoe">–</strong></div>
+          <div class="node" id="evaBox"><span>EVA: прибыль сверх платы за капитал</span><strong id="oEva">–</strong></div>
+        </div>
+        <div class="mid">
+          <div class="node"><span>ROA</span><strong id="oRoa">–</strong></div>
+          <div class="x">×</div>
+          <div class="node"><span>Рычаг: активы / капитал</span><strong id="oLev">–</strong></div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll bar-nav" aria-label="Разделы"><div class="wrap scroll" style="display:flex;gap:8px">
+  <a href="#map">Карта KPI</a><a href="#profit">Прибыльность</a><a href="#quality">Качество активов</a><a href="#capital">Капитал</a><a href="#liquidity">Ликвидность</a><a href="#clients">Клиенты</a><a href="#retail">Розница</a><a href="#corporate">Корпоративный блок</a><a href="#eva">EVA и RAROC</a><a href="#example">Пример</a><a href="#quiz">Самопроверка</a>
+</div></nav>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:20px}
+.grp{background:var(--card);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);display:block}
+.grp h3{font-size:19px;margin-bottom:6px}
+.grp p{font-size:14px;color:var(--soft);margin:0 0 8px}
+.grp em{font-style:normal;font-size:13px;font-weight:600}
+.grp.reg{background:var(--band);color:var(--onband)}.grp.reg p{color:inherit;opacity:.8}
+.grp svg{width:100%;max-width:150px;height:auto;display:block;margin-bottom:8px;border-radius:8px}
+.grp.reg svg{background:var(--bg)}
+.memo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:14px;padding:20px;margin:18px 0 24px;border-left:5px solid var(--hot)}
+.memo svg{width:100%;height:auto;display:block}
+.memo h3{font-size:20px;margin-bottom:8px}
+.memo ul{margin:8px 0 0;padding-left:20px}.memo li{margin-bottom:6px}
+@media(max-width:640px){.memo{grid-template-columns:minmax(0,1fr)}.memo svg{max-width:280px}}
+</style>
+<section id="map"><div class="wrap">
+  <h2>Пять базовых групп KPI и три уровня глубже</h2>
+  <p>Прибыль банка получена на риске, поэтому одной прибыли для оценки мало. Капитал и ликвидность — обязательные нормативы ЦБ: их нарушение ведёт к санкциям вплоть до отзыва лицензии.</p>
+  <div class="groups" id="groups"></div>
+  <h3 style="font-size:20px;margin:28px 0 0">Глубже: сегменты и создание стоимости</h3>
+  <div class="groups" id="deep"></div>
+</div></section>
+
+<section id="profit"><div class="wrap">
+  <h2>Прибыльность: ROE показывает итог, остальные — откуда он взялся</h2>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Мешок семян 100 превращается в дерево с урожаем плюс 20"><use href="#i-harvest"/></svg><div>
+    <h3>Запомнить: урожай с мешка семян</h3>
+    <p>Акционеры дали банку «мешок семян» — капитал 100 ₽. За год выросло дерево и дало 20 ₽ урожая. <b class="hot">ROE = 20%</b>: сколько собрали с каждого посеянного рубля.</p>
+    <ul>
+      <li><b>ROA</b> — урожай со всего поля, а не только с ваших семян: банк сеет и на заёмных деньгах вкладчиков.</li>
+      <li><b>NIM</b> — банк «покупает» деньги у вкладчиков дешевле, чем «продаёт» заёмщикам. Маржа — наценка лавки.</li>
+      <li><b>CIR</b> — сколько копеек из каждого заработанного рубля уходит на содержание фермы: зарплаты, отделения, ИТ.</li>
+    </ul>
+  </div></div>
+  <p>Все показатели считают в годовом выражении. Квартальную прибыль умножают на 4, полугодовую — на 2.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Формула</th><th>Что показывает</th><th>Ориентир</th></tr></thead><tbody id="tProfit"></tbody></table></div>
+  <p style="margin-top:16px"><b>NIM</b> — основа выручки. Когда ЦБ поднимает ключевую ставку, депозиты дорожают быстрее кредитов, и маржа банков с длинными фиксированными кредитами сжимается.</p>
+  <p><b>CIR</b> — это зарплаты, аренда отделений, ИТ. Цифровые банки без отделений держат его заметно ниже традиционных, и в этом их главное преимущество.</p>
+</div></section>
+
+<section id="quality"><div class="wrap">
+  <h2>Качество активов: важно не только сколько плохих кредитов, но и покрыты ли они резервами</h2>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Корзина яблок с одним гнилым и банка-резерв с запасным яблоком"><use href="#i-apples"/></svg><div>
+    <h3>Запомнить: корзина яблок и банка с запасом</h3>
+    <p>Кредиты — яблоки в корзине. Некоторые гниют: заёмщик перестал платить.</p>
+    <ul>
+      <li><b>NPL</b> — доля гнилых яблок в корзине.</li>
+      <li><b>Покрытие</b> — сколько запасных яблок лежит в банке «резерв» на каждое гнилое. 100%+ — гнилое есть чем заменить.</li>
+      <li><b>Стоимость риска</b> — сколько яблок пришлось отложить в резерв за год. Это прямой вычет из урожая.</li>
+    </ul>
+  </div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Формула</th><th>Что показывает</th><th>Ориентир</th></tr></thead><tbody id="tQuality"></tbody></table></div>
+  <p style="margin-top:16px"><b>Читайте вместе.</b> NPL 3% при покрытии 60% опаснее, чем NPL 6% при покрытии 130%: во втором случае потери уже признаны в прибыли.</p>
+  <p><b>Связь с прибылью.</b> При NIM 5% и стоимости риска 2% на кредитовании после резервов остаётся около 3% годовых.</p>
+  <p><b class="hot">Ловушка роста.</b> Быстрый рост портфеля временно занижает NPL: новые кредиты ещё не успели испортиться. Поэтому аналитики смотрят на просрочку по «поколениям» выдач.</p>
+</div></section>
+
+<style>
+.stackbar{display:flex;height:56px;border-radius:10px;overflow:hidden;margin:18px 0 8px;font-size:13px;font-weight:600}
+.stackbar div{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;line-height:1.15}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft)}
+</style>
+<section id="capital"><div class="wrap">
+  <h2>Капитал: минимум 8% от активов, взвешенных по риску, плюс надбавки</h2>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Волна убытков бьёт в дамбу из слоёв: минимум 8 процентов и надбавки сверху"><use href="#i-dam"/></svg><div>
+    <h3>Запомнить: дамба перед волной убытков</h3>
+    <p>Капитал — дамба между убытками и деньгами вкладчиков. Чем рискованнее кредиты, тем выше волна, а значит, нужна дамба повыше.</p>
+    <ul>
+      <li><b>Н1.0 = 8%</b> — фундамент: ниже нельзя ни при каких условиях.</li>
+      <li><b>Надбавки</b> — верхние ряды кирпичей. Их можно «подмочить», но тогда банку запрещают раздавать дивиденды.</li>
+      <li><b>Н1.4</b> — мерка высоты без учёта волн: даже на спокойной воде дамба не может быть слишком низкой.</li>
+    </ul>
+  </div></div>
+  <p>Капитал поглощает убытки раньше, чем они дойдут до вкладчиков. Рискованный кредит «весит» в знаменателе больше, чем гособлигация.</p>
+  <p style="font:600 20px 'Space Grotesk',sans-serif">Н1.0 = собственный капитал ÷ активы, взвешенные по риску (RWA) × 100%</p>
+  <div class="stackbar" aria-label="Требования к капиталу системно значимого банка: 8% минимум, 2,5% надбавка поддержания, 1% системная, 0,5% антициклическая">
+    <div style="flex:8;background:var(--band);color:var(--onband)">Минимум Н1.0 · 8%</div>
+    <div style="flex:2.5;background:var(--ink);opacity:.7;color:var(--bg)">2,5%</div>
+    <div style="flex:1;background:var(--hot);color:#fff">1%</div>
+    <div style="flex:.5;background:var(--hot);opacity:.6"></div>
+    <div style="flex:2;background:var(--card);color:var(--soft)">запас</div>
+  </div>
+  <div class="legend"><span>Минимум 8%</span><span>Надбавка поддержания достаточности капитала 2,5%</span><span>Системная значимость 1% (только СЗКО)</span><span>Антициклическая 0,5%</span><span>Сектор на 1 июля 2026: 14,1%</span></div>
+  <div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>Норматив</th><th>Капитал в числителе</th><th>Минимум ЦБ</th></tr></thead><tbody id="tCapital"></tbody></table></div>
+  <p style="margin-top:16px">Антициклическую надбавку ЦБ держит на уровне 0,5% и в декабре 2026 года допустил её повышение в 2027 году из-за быстрого роста кредитования. Банк, нарушивший надбавки, продолжает работать, но ограничен в выплате дивидендов и бонусов.</p>
+  <p><b>Почему растущему банку нужен капитал.</b> Каждый новый кредит увеличивает RWA. Если прибыль уходит в дивиденды, рост портфеля быстро упирается в Н1.</p>
+</div></section>
+
+<section id="liquidity"><div class="wrap">
+  <h2>Ликвидность: прибыльный банк может рухнуть за неделю, если вкладчики разом заберут деньги</h2>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Бак с водой: сверху втекают вклады, снизу через кран вытекают снятия"><use href="#i-tank"/></svg><div>
+    <h3>Запомнить: бак с водой и очередь с вёдрами</h3>
+    <p>Вклады втекают в бак сверху, снятия вытекают через кран. Большая часть воды уже разлита по длинным трубам — кредитам. Ликвидность отвечает на вопрос: хватит ли воды у крана, если завтра все придут с вёдрами.</p>
+    <ul>
+      <li><b>Н2</b> — вода на сегодня, <b>Н3</b> — на месяц, <b>LCR</b> — на 30 дней паники.</li>
+      <li><b>Н4 и NSFR</b> — не уходят ли длинные трубы дальше, чем хватает постоянного притока.</li>
+      <li><b>LTD</b> — сколько воды из бака разлито по трубам. Больше 100% — воду приходится занимать у соседей.</li>
+    </ul>
+  </div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Формула (упрощённо)</th><th>Что показывает</th><th>Требование</th></tr></thead><tbody id="tLiq"></tbody></table></div>
+  <p style="margin-top:16px"><b>LTD ниже 70%</b> — банк недоиспользует депозиты и теряет доход. <b>Выше 110%</b> — фондирует кредиты облигациями или займами, а это дороже и рискованнее.</p>
+  <p><b>Главный риск — разрыв сроков.</b> Депозиты в основном короткие, а ипотека выдаётся на 20 лет. Н4, NSFR и управление процентным риском следят именно за этим разрывом.</p>
+</div></section>
+
+<section id="clients"><div class="wrap">
+  <h2>Клиентские KPI: финансовые показатели описывают прошлое, клиентские — будущую выручку</h2>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Весы: на одной чаше одна гиря CAC, на другой три гири LTV"><use href="#i-scales"/></svg><div>
+    <h3>Запомнить: весы «одна гиря против трёх»</h3>
+    <p>На одной чаше — сколько стоило привлечь клиента (CAC), на другой — всё, что он принесёт за жизнь в банке (LTV). Здоровый бизнес: <b class="hot">три гири против одной</b>.</p>
+    <ul>
+      <li><b>MAU</b> — сколько людей открыли приложение за месяц. Пульс банка.</li>
+      <li><b>Продуктов на клиента</b> — сколько «якорей» держат клиента: карта, вклад, ипотека, инвестиции.</li>
+      <li><b>NPS</b> — порекомендует ли клиент банк другу за ужином.</li>
+    </ul>
+  </div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Как считают</th><th>Зачем следить</th></tr></thead><tbody id="tClients"></tbody></table></div>
+  <p style="margin-top:16px"><b>Юнит-экономика.</b> Пожизненный доход от клиента (LTV) должен превышать стоимость привлечения (CAC) хотя бы в 3 раза. Клиент стоит 3 000 ₽, приносит 1 500 ₽ в год и остаётся 5 лет: LTV = 7 500 ₽, соотношение 2,5 — на грани окупаемости.</p>
+</div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.facts{background:var(--card);border-radius:12px;padding:16px 18px;font-size:15px}
+.facts dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0}
+.facts dt{color:var(--soft)}.facts dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.facts h3{font-size:16px;margin:12px 0 8px}.facts h3:first-child{margin-top:0}
+</style>
+<section id="retail"><div class="wrap">
+  <h2>Розничный блок: результат решают воронка выдач и ранняя просрочка</h2>
+  <p>Розница — миллионы небольших однотипных кредитов. Риск здесь видно статистически: по поколениям выдач, задолго до того, как просрочка дойдёт до 90 дней.</p>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Воронка: заявки 100%, одобрено 45%, выдано 35%, на дне FPD 1%"><use href="#i-funnel"/></svg><div>
+    <h3>Запомнить: воронка с датчиком на дне</h3>
+    <p>Сверху в воронку сыплются заявки, на выходе — выданные кредиты. На самом дне стоит датчик <b class="hot">FPD</b>: заёмщик не внёс даже первый платёж.</p>
+    <ul>
+      <li>Сужаете горлышко (одобряемость) — меньше риска, но и меньше выдач.</li>
+      <li>FPD — сигнал за 1–2 месяца: мошенники и ошибки скоринга видны раньше любой 90+.</li>
+      <li>Дешёвые остатки на картах (CASA) — «бесплатная вода» для воронки: чем их больше, тем дешевле фондирование.</li>
+    </ul>
+  </div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Как считают</th><th>Зачем следить</th></tr></thead><tbody id="tRetail"></tbody></table></div>
+  <p style="margin-top:16px"><b>Регуляторная рамка.</b> ЦБ ограничивает долю выдач заёмщикам с высоким показателем долговой нагрузки (ПДН) через макропруденциальные лимиты. Поэтому розничные банки следят за долей выдач с ПДН выше 50% и 80% как за отдельным KPI.</p>
+</div></section>
+
+<section id="corporate"><div class="wrap">
+  <h2>Корпоративный блок: крупные клиенты дают объём, но концентрируют риск</h2>
+  <p>Корпоративных клиентов мало, а кредиты у них крупные. Один дефолт может стоить годовой прибыли блока, поэтому главные KPI здесь — концентрация, доходность с учётом риска и транзакционный бизнес.</p>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Корзина с одним огромным яйцом и двумя маленькими; подпись Н6 не больше 25%"><use href="#i-eggs"/></svg><div>
+    <h3>Запомнить: не клади все яйца в одну корзину</h3>
+    <p>Одно большое яйцо — крупный заёмщик. Разобьётся — испачкает всю корзину. <b class="hot">Н6</b> ограничивает размер яйца: риск на одного заёмщика или группу — не больше 25% капитала.</p>
+    <ul>
+      <li><b>Доля топ-20 заёмщиков</b> — сколько «больших яиц» в корзине.</li>
+      <li><b>Остатки на расчётных счетах</b> — клиент держит деньги в банке бесплатно, это самое дешёвое фондирование.</li>
+      <li><b>RAROC сделки</b> — окупает ли кредит капитал, который под него пришлось отложить.</li>
+    </ul>
+  </div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Показатель</th><th>Как считают</th><th>Зачем следить</th></tr></thead><tbody id="tCorp"></tbody></table></div>
+  <p style="margin-top:16px"><b>Почему банки любят транзакционный бизнес.</b> Кредит съедает капитал и несёт риск, а комиссии за расчёты, эквайринг, валютный контроль и конверсии почти не требуют капитала. Клиент, который «живёт» в банке своими платежами, приносит доход годами.</p>
+</div></section>
+
+<style>
+.formula{background:var(--card);border-radius:12px;padding:14px 16px;margin:0 0 10px;font:600 18px/1.35 "Space Grotesk",sans-serif}
+.formula small{display:block;font:400 14px/1.45 Inter,sans-serif;color:var(--soft);margin-top:4px}
+.seg{display:grid;gap:12px;margin:18px 0 8px}
+.seg-row{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.seg-track{position:relative;height:28px;background:var(--card);border-radius:6px}
+.seg-track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ink)}
+.seg-track b{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--hot)}
+.seg-track span{position:absolute;left:8px;top:4px;font-weight:600;color:var(--bg);font-size:14px}
+.seg-row em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:560px){.seg-row{grid-template-columns:minmax(0,1fr) 100px}.seg-track{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="eva"><div class="wrap">
+  <h2>Создаёт ли банк стоимость: прибыль должна быть выше платы за капитал</h2>
+  <p>Положительная прибыль ещё не значит, что бизнес выгоден акционерам. Они могли вложить те же деньги в облигации и акции других компаний. Стоимость капитала (CoE) — доходность, которую акционеры требуют за риск: ориентировочно ставка по гособлигациям плюс премия за риск акций.</p>
+  <div class="memo"><svg viewBox="0 0 200 140" role="img" aria-label="Три столбика ROE и пунктирная планка стоимости капитала 18%: розница и банк выше планки, корпоративный блок ниже"><use href="#i-hurdle"/></svg><div>
+    <h3>Запомнить: прыжок через планку</h3>
+    <p>Пунктир — планка CoE. Всё, что выше неё (розовое), — созданная стоимость, <b class="hot">EVA</b>. Столбик ниже планки — блок, который разрушает стоимость, даже если показывает прибыль.</p>
+    <ul>
+      <li><b>EVA</b> — сколько рублей прыгнули выше планки.</li>
+      <li><b>RAROC</b> — та же высота прыжка, но для отдельной сделки и с учётом ожидаемых потерь.</li>
+      <li><b>FTP</b> — правила «внутреннего рынка денег»: без них нельзя честно поделить прибыль между блоками.</li>
+    </ul>
+  </div></div>
+
+  <p class="formula">EVA = Чистая прибыль − Капитал × CoE = (ROE − CoE) × Капитал<small>Экономическая добавленная стоимость: прибыль после «арендной платы» акционерам за их капитал.</small></p>
+  <p class="formula">RAROC = (Доходы − Расходы − Ожидаемые потери) ÷ Экономический капитал<small>Доходность с поправкой на риск. Сделку одобряют, если RAROC выше hurdle rate — минимальной требуемой доходности, обычно равной CoE.</small></p>
+  <p class="formula">Ожидаемые потери EL = PD × LGD × EAD<small>Вероятность дефолта × доля потерь при дефолте × сумма под риском. Кредит 100 млн ₽, PD 2%, LGD 45%: EL = 0,9 млн ₽ в год.</small></p>
+  <p class="formula">RORWA = Чистая прибыль ÷ RWA<small>Доходность на «рисковые» активы. Удобна для сравнения бизнесов с разным риском: розница съедает больше RWA на рубль кредита, чем ипотека.</small></p>
+  <p><b>FTP — трансфертное ценообразование.</b> Казначейство «покупает» у розницы привлечённые депозиты и «продаёт» деньги корпоративному блоку по внутренним ставкам. От этих ставок зависит, какой блок выглядит прибыльным. Без FTP маржа достаётся тому, кто выдаёт кредиты, а заслуга привлечения дешёвых пассивов теряется.</p>
+
+  <h3 style="font-size:22px;margin:32px 0 6px">«Банк Ромашка» по блокам: прибыльны оба, стоимость создаёт один</h3>
+  <p class="note" style="margin:0 0 12px">Учебный пример, цифры условные, млрд ₽. Капитал распределён пропорционально RWA, CoE — 18%, налог 25%.</p>
+  <div class="seg" id="segBars"></div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Показатель</th><th>Розница</th><th>Корпоративный</th><th>Банк в целом</th></tr></thead><tbody id="tSeg"></tbody></table></div>
+  <p style="margin-top:16px"><b>Вывод.</b> Корпоративный блок зарабатывает 6,75 млрд ₽, но капитал под ним «стоит» 8,4 млрд ₽ в год. <b class="hot">EVA блока −1,65 млрд ₽.</b> Банк в целом создаёт стоимость только за счёт розницы. Что делать: поднимать доходность корпоративных сделок, наращивать комиссии без капитала или снижать RWA за счёт залогов и госгарантий.</p>
+</div></section>
+
+<section id="example"><div class="wrap">
+  <h2>Сквозной пример: «Банк Ромашка» зарабатывает ROE 20,25% при капитале 14%</h2>
+  <p class="note" style="margin-bottom:16px">Учебный пример, все цифры условные, млрд ₽, средние за год.</p>
+  <div class="ex">
+    <div class="facts">
+      <h3>Баланс</h3>
+      <dl><dt>Активы</dt><dd>1 000</dd><dt>из них процентные</dt><dd>900</dd><dt>Кредиты клиентам</dt><dd>600</dd><dt>Депозиты клиентов</dt><dd>700</dd><dt>Собственный капитал</dt><dd>100</dd><dt>Регуляторный капитал</dt><dd>105</dd><dt>RWA</dt><dd>750</dd><dt>Проблемные кредиты</dt><dd>30</dd><dt>Резервы</dt><dd>36</dd></dl>
+      <h3>Результат</h3>
+      <dl><dt>Чистый процентный доход</dt><dd>45</dd><dt>Чистый комиссионный доход</dt><dd>15</dd><dt>Операционные расходы</dt><dd>24</dd><dt>Расходы на резервы</dt><dd>9</dd><dt>Налог на прибыль</dt><dd>25%</dd></dl>
+    </div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Шаг</th><th>Расчёт</th><th>Результат</th></tr></thead><tbody id="tEx"></tbody></table></div>
+  </div>
+  <p style="margin-top:18px"><b>Вывод.</b> Банк здоров: маржа хорошая, расходы под контролем, проблемные кредиты покрыты с запасом. <b class="hot">Слабое место — запас капитала:</b> если кредиты вырастут на 20% без капитализации прибыли, Н1.0 упадёт примерно до 12,1% (105 / 870 при риск-весе новых кредитов 100%).</p>
+</div></section>
+
+<style>
+.q{background:var(--card);border-radius:12px;margin-bottom:10px}
+.q summary{cursor:pointer;padding:14px 16px;min-height:44px;font-weight:500;list-style-position:inside}
+.q p{padding:0 16px 14px;margin:0;color:var(--soft)}
+footer{padding:32px 0 48px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+</style>
+<section id="quiz"><div class="wrap">
+  <h2>Самопроверка: 12 вопросов, ответ — по нажатию</h2>
+  <div id="qs" style="max-width:860px"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Нормативы — по требованиям Банка России. Ориентиры вроде «CIR ниже 40%» — рыночная практика, а не требования ЦБ. Источники рыночных данных: <a href="https://1prime.ru/20260130/nadbavka-867058101.html">Прайм, антициклическая надбавка</a>, <a href="https://investfuture.ru/articles/ts-b-sokhranil-antitsiklicheskuyu-nadbavku-dlya-bankov-na-urovne-0-5-p-p-1183683836">Инвестфьючер, достаточность капитала сектора</a>, <a href="https://www.akm.ru/news/tsb_v_nachale_sleduyushchego_goda_mozhet_rassmotret_vopros_o_povyshenii_razmera_antitsiklicheskoy_na/">AK&amp;M, возможное повышение надбавки</a>. Данные на декабрь 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rows=(id,data)=>{$(id).innerHTML=data.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')};
+
+const groups=[
+ ['profit','Прибыльность','Урожай: сколько собрали с мешка семян','ROE, ROA, NIM, CIR, комиссии',0,'harvest'],
+ ['quality','Качество активов','Корзина яблок: сколько гнилых и есть ли запас','NPL, покрытие, стоимость риска',0,'apples'],
+ ['capital','Капитал','Дамба: выдержит ли волну убытков','Н1.0, Н1.1, Н1.2, Н1.4',1,'dam'],
+ ['liquidity','Ликвидность','Бак с водой: хватит ли, если все придут с вёдрами','Н2, Н3, Н4, LCR, NSFR, LTD',1,'tank'],
+ ['clients','Клиенты и цифра','Весы: клиент приносит больше, чем стоил','Активные клиенты, MAU, NPS, CAC',0,'scales']];
+$('groups').innerHTML=groups.map(g=>`<a class="grp${g[4]?' reg':''}" href="#${g[0]}"><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#i-${g[5]}"/></svg><h3>${g[1]}</h3><p>${g[2]}</p><em>${g[3]}</em></a>`).join('');
+
+rows('tProfit',[
+ ['ROE, рентабельность капитала','Чистая прибыль / средний собственный капитал','Доходность для акционеров','Выше стоимости капитала; сильные банки — 20%+'],
+ ['ROA, рентабельность активов','Чистая прибыль / средние активы','Как работает каждый рубль баланса','1–2,5%'],
+ ['NIM, чистая процентная маржа','Чистый процентный доход / средние процентные активы','Разница ставок по кредитам и депозитам','3–6%, у розничных банков выше'],
+ ['CIR, расходы к доходам','Операционные расходы / операционные доходы','Операционная эффективность','Ниже 40% — отлично, выше 60% — тяжело'],
+ ['Доля комиссий','Чистый комиссионный доход / операционные доходы','Независимость от ставок','20–30%']]);
+rows('tQuality',[
+ ['NPL, проблемные кредиты','Просрочка 90+ дней (или стадия 3 МСФО 9) / кредитный портфель','Сколько кредитов уже «испортилось»','До 5% — норма, выше 10% — тревожно'],
+ ['Покрытие резервами','Резервы / проблемные кредиты','Готовность к списанию плохих долгов','100% и выше'],
+ ['Стоимость риска (CoR)','Расходы на резервы за год / средний кредитный портфель','Доля портфеля, «съеденная» потерями','1–2% для универсального банка']]);
+rows('tCapital',[
+ ['Н1.0 — общий','Основной + дополнительный (субординированные займы и др.)','8%'],
+ ['Н1.1 — базовый','Уставный капитал, эмиссионный доход, нераспределённая прибыль','4,5%'],
+ ['Н1.2 — основной','Базовый + бессрочные субординированные инструменты','6%'],
+ ['Н1.4 — финансовый рычаг','Основной капитал / все активы без взвешивания по риску','3%']]);
+rows('tLiq',[
+ ['Н2 — мгновенная','Высоколиквидные активы / обязательства до востребования','Запас на один день','≥ 15%'],
+ ['Н3 — текущая','Ликвидные активы / обязательства до 30 дней','Запас на месяц','≥ 50%'],
+ ['Н4 — долгосрочная','Кредиты сроком свыше года / (капитал + длинные обязательства)','Не финансируются ли длинные кредиты короткими деньгами','≤ 120%'],
+ ['LCR (Н26/Н27)','Качественные ликвидные активы / чистый отток за 30 дней стресса','Выживание в 30-дневном стрессе','≥ 100%, для системно значимых'],
+ ['NSFR (Н28/Н29)','Доступное / требуемое стабильное фондирование','Устойчивость пассивов на горизонте года','≥ 100%, для системно значимых'],
+ ['LTD, кредиты к депозитам','Кредиты клиентам / депозиты клиентов','Хватает ли своих депозитов на кредиты','Около 80–100%']]);
+rows('tClients',[
+ ['Активные клиенты','Хотя бы одна операция за 30 или 90 дней','База, с которой банк реально зарабатывает'],
+ ['MAU / DAU','Уникальные пользователи приложения за месяц / день','Вовлечённость; DAU/MAU выше 40% — привычка'],
+ ['Доля цифровых продаж','Продажи в приложении и на сайте / все продажи','Чем выше, тем ниже CIR'],
+ ['CAC','Маркетинг и выпуск карт / число новых клиентов','Цена одного нового клиента'],
+ ['ARPU, доход на клиента','Операционный доход розницы / активные клиенты','Сравнивают с CAC: окупается ли привлечение'],
+ ['Продуктов на клиента','Активные продукты / клиенты','Клиент с 3+ продуктами реже уходит'],
+ ['NPS','% промоутеров − % критиков по шкале 0–10','Готовность рекомендовать банк'],
+ ['Отток (churn)','Ушедшие за период / клиенты на начало','Утечка базы']]);
+rows('tEx',[
+ ['Операционный доход','45 + 15','60'],['Прибыль до налога','60 − 24 − 9','27'],['Чистая прибыль','27 × (1 − 0,25)','20,25'],
+ ['NIM','45 / 900','5,0%'],['CIR','24 / 60','40%'],['Доля комиссий','15 / 60','25%'],['Стоимость риска','9 / 600','1,5%'],
+ ['NPL','30 / 600','5,0%'],['Покрытие резервами','36 / 30','120%'],['ROA','20,25 / 1 000','2,0%'],
+ ['ROE','20,25 / 100','<b class="hot">20,25%</b>'],['Н1.0','105 / 750','14,0%'],['LTD','600 / 700','86%']]);
+
+
+const deep=[['retail','Розница','Воронка с датчиком FPD на дне','Одобряемость, FPD, винтажи, CASA','funnel'],
+ ['corporate','Корпоративный блок','Не все яйца в одну корзину','Концентрация, Н6, остатки, RAROC','eggs'],
+ ['eva','EVA и RAROC','Прыжок через планку стоимости капитала','EVA, RAROC, EL, RORWA, FTP','hurdle']];
+$('deep').innerHTML=deep.map(g=>`<a class="grp" href="#${g[0]}"><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#i-${g[4]}"/></svg><h3>${g[1]}</h3><p>${g[2]}</p><em>${g[3]}</em></a>`).join('');
+rows('tRetail',[
+ ['Рост портфеля и доля рынка','Прирост кредитов за год; портфель банка / портфель рынка','Растёт ли банк быстрее рынка'],
+ ['Одобряемость (approval rate)','Одобренные заявки / все заявки','Баланс между ростом и риском'],
+ ['Конверсия воронки','Выданные кредиты / заявки','Сколько клиентов теряется между одобрением и выдачей'],
+ ['FPD / SPD','Кредиты без первого (второго) платежа / выданные','Ранний сигнал мошенничества и ошибок скоринга'],
+ ['Просрочка 30+ и 90+ по поколениям','Доля просроченных кредитов в каждом месячном поколении выдач','Качество выдач без искажения от роста портфеля'],
+ ['Roll rate','Доля кредитов, перешедших из одной корзины просрочки в следующую','Сколько «лёгкой» просрочки станет тяжёлой'],
+ ['Доля выдач с высоким ПДН','Выдачи заёмщикам с ПДН выше 50% и 80% / все выдачи','Соблюдение макропруденциальных лимитов ЦБ'],
+ ['CASA','Остатки на текущих и карточных счетах / средства клиентов','Доля почти бесплатного фондирования'],
+ ['Стоимость фондирования','Процентные расходы / средние процентные обязательства','Сколько банк платит за привлечённые деньги']]);
+rows('tCorp',[
+ ['Концентрация','Кредиты топ-20 заёмщиков / корпоративный портфель','Зависимость от нескольких клиентов'],
+ ['Н6','Риск на одного заёмщика или группу / капитал','Обязательный норматив: не больше 25%'],
+ ['Н25','Риск на связанных с банком лиц / капитал','Обязательный норматив: не больше 20%'],
+ ['Остатки на расчётных счетах','Средние остатки клиентов на расчётных счетах','Бесплатное фондирование и «привязанность» клиента'],
+ ['Транзакционный доход','Комиссии за расчёты, эквайринг, ВЭД, валютные операции / доход блока','Доход без затрат капитала'],
+ ['Доход на клиента и на менеджера','Операционный доход блока / клиенты или клиентские менеджеры','Эффективность продаж и обслуживания'],
+ ['RAROC по клиенту или сделке','Доход за вычетом расходов и ожидаемых потерь / экономический капитал','Окупает ли сделка отложенный под неё капитал'],
+ ['Доля стадии 2 и watch list','Кредиты со значительным ростом риска / портфель','Какие заёмщики могут скоро стать проблемными'],
+ ['Срок принятия решения (time-to-yes)','Дни от заявки до решения по кредиту','Скорость: в МСБ клиент уходит к тому, кто ответит первым']]);
+const seg=[['Розница',300,30,10,15,7,400],['Корпоративный',300,15,5,9,2,350]];
+const calc=x=>{const cap=100*x[6]/750,pre=x[2]+x[3]-x[4]-x[5],net=pre*0.75;return {cap,net,roe:net/cap*100,eva:net-cap*0.18,rorwa:net/x[6]*100,cir:x[4]/(x[2]+x[3])*100,cor:x[5]/x[1]*100}};
+const R=calc(seg[0]),C=calc(seg[1]);
+const T={cap:100,net:20.25,roe:20.25,eva:2.25,rorwa:2.7,cir:40,cor:1.5};
+const n=(v,d)=>fmt(v,d);
+rows('tSeg',[
+ ['Кредиты',300,300,600],['Чистый процентный доход',30,15,45],['Комиссии',10,5,15],['Операционные расходы',15,9,24],['Резервы',7,2,9],['RWA',400,350,750],
+ ['Капитал (по доле RWA)',n(R.cap,1),n(C.cap,1),'100'],['Чистая прибыль',n(R.net,2),n(C.net,2),'20,25'],
+ ['CIR',n(R.cir,0)+'%',n(C.cir,0)+'%','40%'],['Стоимость риска',n(R.cor,1)+'%',n(C.cor,1)+'%','1,5%'],
+ ['RORWA',n(R.rorwa,1)+'%',n(C.rorwa,1)+'%','2,7%'],['ROE',n(R.roe,1)+'%',n(C.roe,1)+'%','20,25%'],
+ ['Плата за капитал (18%)',n(R.cap*0.18,1),n(C.cap*0.18,1),'18'],
+ ['EVA','<b>+'+n(R.eva,2)+'</b>','<b class="hot">'+n(C.eva,2)+'</b>','<b>+2,25</b>']].map(r=>r.map(String)));
+const sc=v=>v/30*100;
+$('segBars').innerHTML=[['Розница',R.roe,R.eva],['Корпоративный',C.roe,C.eva],['Банк',T.roe,T.eva]].map(r=>`<div class="seg-row"><div>${r[0]}</div><div class="seg-track"><i style="width:${sc(r[1])}%${r[2]<0?';opacity:.5':''}"></i><span>ROE ${n(r[1],1)}%</span><b style="left:${sc(18)}%"></b></div><em class="${r[2]<0?'hot':''}">EVA ${r[2]>0?'+':''}${n(r[2],2)}</em></div>`).join('')+'<p class="note" style="margin:0">Пунктир — стоимость капитала 18%. Шкала ROE от 0 до 30%.</p>';
+
+const qs=[
+ ['Почему банк с ROA 1,5% может иметь ROE выше, чем банк с ROA 2%?','ROE = ROA × (активы / капитал). Банк с рычагом 15× против 8× при меньшем ROA даёт больший ROE, но и рискует сильнее.'],
+ ['Ключевая ставка выросла на 3 п.п. Что будет с NIM банка, который выдаёт в основном длинную ипотеку под фиксированную ставку?','NIM сожмётся: депозиты переоценятся быстрее, а доходность старых кредитов останется прежней.'],
+ ['У одного банка NPL 3% и покрытие 60%, у другого NPL 6% и покрытие 130%. Какой надёжнее?','Второй: его потери уже признаны в резервах. У первого непокрытые проблемные кредиты ударят по прибыли и капиталу.'],
+ ['Чем Н1.0 отличается от Н1.4 и зачем регулятору оба?','Н1.0 учитывает риск активов, Н1.4 — нет. Н1.4 страхует от ошибок в оценке риска: даже «безрисковые» активы нельзя наращивать бесконечно.'],
+ ['Банк быстро наращивает кредиты, NPL падает. Почему это не обязательно хороший знак?','Новые кредиты ещё не успели стать проблемными — знаменатель растёт быстрее числителя. Качество проверяют по поколениям выдач.'],
+ ['LTD банка — 140%. Какие риски это создаёт?','Зависимость от рыночного фондирования: облигаций, межбанка, средств ЦБ. При закрытии рынков банку нечем рефинансироваться.'],
+ ['CAC — 4 000 ₽, клиент приносит 1 000 ₽ в год и остаётся 3 года. Окупается ли привлечение?','LTV = 3 000 ₽, это меньше CAC. Привлечение убыточно.'],
+ ['Корпоративный блок «Ромашки» зарабатывает 6,75 млрд ₽ прибыли. Почему его EVA отрицательная?','Под блок выделено около 46,7 млрд ₽ капитала. При стоимости капитала 18% акционеры ждут 8,4 млрд ₽ в год. Прибыль меньше этой «арендной платы», поэтому EVA = 6,75 − 8,4 = −1,65 млрд ₽.'],
+ ['У нового кредитного продукта FPD за месяц вырос с 1% до 4%. О чём это говорит?','Это ранний сигнал: скорее всего, мошенничество или ослабленный скоринг. Ждать просрочки 90+ не нужно: продукт ограничивают и разбирают заявки сразу.'],
+ ['Риск банка на одну группу компаний составил 30% капитала. Какой норматив нарушен?','Н6: риск на одного заёмщика или группу связанных заёмщиков не должен превышать 25% капитала.'],
+ ['По сделке доход 10 млн ₽, расходы 3 млн ₽, ожидаемые потери 2 млн ₽, экономический капитал 25 млн ₽. Брать ли её при hurdle rate 18%?','RAROC = (10 − 3 − 2) / 25 = 20%. Это выше 18%, значит, сделка создаёт стоимость.'],
+ ['Каким станет ROE «Банка Ромашка», если стоимость риска вырастет с 1,5% до 3%?','Резервы вырастут с 9 до 18 млрд ₽, прибыль до налога — 18, чистая — 13,5, ROE — 13,5%. Проверьте в калькуляторе наверху.']];
+$('qs').innerHTML=qs.map((q,i)=>`<details class="q"><summary>${i+1}. ${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+const base={nii:45,fee:15,opex:24,prov:9,assets:1000,eq:100,coe:18};
+const defs=[['nii','Чистый процентный доход, млрд ₽',10,90,1],['fee','Комиссионный доход, млрд ₽',0,40,1],['opex','Операционные расходы, млрд ₽',5,60,1],['prov','Расходы на резервы, млрд ₽',0,40,1],['eq','Собственный капитал, млрд ₽',50,200,5],['coe','Стоимость капитала (CoE), %',10,30,1]];
+const st={...base};
+try{const s=JSON.parse(localStorage.getItem('bankKpiCalc')||'null');if(s)Object.assign(st,s)}catch(e){}
+$('sliders').innerHTML=defs.map(d=>`<div class="row"><label for="s-${d[0]}">${d[1]}</label><output id="v-${d[0]}"></output><input type="range" id="s-${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}"></div>`).join('');
+const draw=()=>{
+ const A=st.assets,pre=st.nii+st.fee-st.opex-st.prov,tax=Math.max(0,pre)*0.25,net=pre-tax;
+ const roa=net/A*100,lev=A/st.eq,roe=net/st.eq*100,inc=st.nii+st.fee,cir=inc>0?st.opex/inc*100:0,cor=st.prov/600*100;
+ for(const d of defs){$('s-'+d[0]).value=st[d[0]];$('v-'+d[0]).textContent=fmt(st[d[0]],0)}
+ $('oRoe').textContent=fmt(roe,2)+'%';$('oRoa').textContent=fmt(roa,2)+'%';$('oLev').textContent=fmt(lev,1)+'×';
+ const items=[['+ Процентный доход',st.nii,1],['+ Комиссии',st.fee,1],['− Операционные расходы',st.opex,0],['− Резервы (CoR)',st.prov,0],['− Налог',tax,0]];
+ const mx=Math.max(...items.map(x=>x[1]),1);
+ $('bars').innerHTML=items.map(x=>`<div class="bar ${x[2]?'plus':'minus'}"><div>${x[0]}<i style="width:${x[1]/mx*100}%"></i></div><b>${fmt(x[1]/A*100,2)}%</b></div>`).join('');
+ let v;
+ if(roe<0)v='Банк в убытке: доходов не хватает на расходы и резервы.';
+ else if(cir>60)v=`CIR ${fmt(cir,0)}% — расходы съедают большую часть дохода.`;
+ else if(cor>2.5)v=`Стоимость риска ${fmt(cor,1)}% — потери по кредитам давят на прибыль.`;
+ else if(roe>=20)v=`ROE ${fmt(roe,1)}% — сильный результат. CIR ${fmt(cir,0)}%, стоимость риска ${fmt(cor,1)}%.`;
+ else v=`ROE ${fmt(roe,1)}% — умеренный результат. CIR ${fmt(cir,0)}%, стоимость риска ${fmt(cor,1)}%.`;
+ if(lev>14)v+=' Рычаг выше 14× — капитала мало, Н1.4 и Н1.0 под угрозой.';
+ const eva=net-st.eq*st.coe/100;
+ $('oEva').textContent=(eva>0?'+':'')+fmt(eva,2)+' млрд ₽';
+ $('evaBox').style.borderColor=eva<0?'var(--hot)':'var(--line)';
+ v+=eva<0?` EVA отрицательная: ROE ниже стоимости капитала ${fmt(st.coe,0)}%, банк разрушает стоимость для акционеров.`:` EVA положительная: банк зарабатывает больше, чем акционеры требуют за риск (${fmt(st.coe,0)}%).`;
+ $('verdict').textContent=v;
+ try{localStorage.setItem('bankKpiCalc',JSON.stringify(st))}catch(e){}
+};
+for(const d of defs){$('s-'+d[0]).addEventListener('input',e=>{st[d[0]]=Number(e.target.value);draw()})}
+$('reset').addEventListener('click',()=>{Object.assign(st,base);draw()});
+draw();
+}
+</script>
+</body>
+</html>

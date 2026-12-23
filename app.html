@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KPI банка">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2f2f7">
+<title>KPI банка — приложение</title>
+<meta name="claude:search" content="Мобильное приложение-справочник в стиле iPhone по ключевым показателям банка: алфавитный список KPI с поиском и боковым указателем букв, карточка показателя с расшифровкой аббревиатуры, объяснением и формулой, режим флеш-карточек для запоминания и вкладка избранного. Похоже на iOS-приложение словаря или глоссария.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--cell:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--soft:light-dark(#6e6e73,#98989d);--sep:light-dark(#c6c6c8,#38383a);--fill:light-dark(#e3e3e8,#2c2c2e);--acc:#ff2e7e;--bar:light-dark(rgba(249,249,249,.92),rgba(22,22,24,.92))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 16px 8px}
+.top h1{font-size:34px;font-weight:700;letter-spacing:.2px;margin:6px 0 10px}
+.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;height:36px;padding:0 8px}
+.search svg{flex:none;opacity:.55}
+.search input{flex:1;border:0;background:none;color:var(--ink);font-size:17px;height:100%;outline:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:9px;padding:2px;margin-top:10px}
+.seg button{border:0;background:none;height:30px;border-radius:7px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--cell);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.view[hidden]{display:none}
+.sec{font-size:13px;color:var(--soft);padding:14px 32px 6px;text-transform:none;font-weight:600}
+.group{background:var(--cell);border-radius:12px;margin:0 30px 0 16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:11px 14px;min-height:52px;position:relative;cursor:pointer}
+.row+.row::before{content:"";position:absolute;left:14px;right:0;top:0;border-top:.5px solid var(--sep)}
+.row:active{background:var(--fill)}
+.row .t{flex:1}
+.row .t small{display:block;color:var(--soft);font-size:13px;margin-top:1px}
+.pill{flex:none;font-size:13px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:7px;padding:2px 7px}
+.chev{flex:none;opacity:.35}
+.star{color:var(--acc);font-size:14px}
+.idx{position:fixed;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;right:max(2px,calc(50% - 258px))}
+.idx button{border:0;background:none;color:var(--acc);font-size:11px;font-weight:600;line-height:1;padding:2px 6px;cursor:pointer}
+.empty{text-align:center;color:var(--soft);padding:60px 30px}
+mark{background:color-mix(in srgb,var(--acc) 28%,transparent);color:inherit;border-radius:3px}
+</style>
+<section class="view" id="vList">
+  <div class="top">
+    <h1>Справочник</h1>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Поиск" aria-label="Поиск показателя" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="Сортировка"><button type="button" id="sName" aria-pressed="true">По названию</button><button type="button" id="sAbbr" aria-pressed="false">По аббревиатуре</button></div>
+  </div>
+  <div id="list"></div>
+  <nav class="idx" id="idx" aria-label="Буквы"></nav>
+</section>
+
+<style>
+.deckwrap{padding:8px 16px}
+.deckwrap h1{font-size:34px;font-weight:700;margin:6px 0 4px}
+.sub{color:var(--soft);font-size:15px;margin:0 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips button{flex:none;border:0;border-radius:16px;height:32px;padding:0 13px;background:var(--cell);font-size:14px;font-weight:500;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);color:#fff}
+.card{perspective:1200px;height:min(56vh,420px);cursor:pointer}
+.inner{position:relative;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cell);border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.08);padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:auto}
+.face.back{transform:rotateY(180deg);text-align:left;justify-content:flex-start}
+.face .big{font-size:46px;font-weight:700;letter-spacing:-.5px;color:var(--acc);line-height:1.05}
+.face .hint{color:var(--soft);font-size:14px;margin-top:14px}
+.face h2{font-size:22px;margin:0 0 6px}
+.face .full{color:var(--soft);font-size:14px;margin-bottom:12px}
+.face p{margin:0 0 12px;font-size:16px}
+.fx{background:var(--bg);border-radius:12px;padding:12px;font-size:15px;font-weight:500}
+.prog{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin:14px 2px 10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts button{height:50px;border:0;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer}
+.again{background:var(--cell)}.know{background:var(--acc);color:#fff}
+</style>
+<section class="view" id="vCards" hidden>
+  <div class="deckwrap">
+    <h1>Карточки</h1>
+    <p class="sub">Вспомните, что значит аббревиатура, и коснитесь карточки.</p>
+    <div class="chips" id="chips"></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Перевернуть карточку"><div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>
+    <div class="prog"><span id="pLeft"></span><span id="pKnown"></span></div>
+    <div class="acts"><button type="button" class="again" id="again">Повторить</button><button type="button" class="know" id="know">Знаю</button></div>
+  </div>
+</section>
+
+<section class="view" id="vFav" hidden>
+  <div class="top"><h1>Избранное</h1></div>
+  <div id="favList"></div>
+</section>
+
+<style>
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,520px);max-height:88vh;overflow:auto;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21;background:var(--bg);border-radius:14px 14px 0 0;padding:8px 16px calc(28px + env(safe-area-inset-bottom))}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 8px}
+.shead{display:flex;justify-content:space-between;align-items:center;height:44px}
+.shead button{border:0;background:none;color:var(--acc);font-size:17px;cursor:pointer;min-height:44px;padding:0 4px}
+.sabbr{font-size:40px;font-weight:700;color:var(--acc);letter-spacing:-.5px;line-height:1.05;margin:6px 0 4px}
+.sname{font-size:22px;font-weight:700;margin:0 0 4px}
+.sfull{color:var(--soft);font-size:15px;margin:0 0 16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--fill);border-radius:7px;padding:3px 9px;margin-bottom:16px}
+.blk{background:var(--cell);border-radius:12px;padding:14px;margin-bottom:12px}
+.blk h3{font-size:13px;color:var(--soft);font-weight:600;margin:0 0 6px}
+.blk p{margin:0;font-size:17px}
+.blk.f p{font-weight:600}
+.copy{width:100%;height:50px;border:0;border-radius:12px;background:var(--cell);color:var(--acc);font-size:17px;cursor:pointer}
+</style>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName2">
+  <div class="grab"></div>
+  <div class="shead"><button type="button" id="fav" aria-pressed="false">☆ В избранное</button><button type="button" id="close">Готово</button></div>
+  <div id="sbody"></div>
+  <button type="button" class="copy" id="copy">Скопировать формулу</button>
+</div>
+
+<style>
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,520px);z-index:10;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--sep);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--soft);min-height:48px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--acc)}
+.tabs svg{width:26px;height:26px}
+.note{font-size:12px;color:var(--soft);text-align:center;padding:24px 24px 8px}
+</style>
+<p class="note">Учебный справочник. Нормативы Н — требования Банка России; пороги вроде «CIR ниже 40%» — рыночные ориентиры. Данные на декабрь 2026.</p>
+<nav class="tabs" role="tablist" aria-label="Разделы">
+  <button type="button" role="tab" aria-selected="true" data-v="vList"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 4h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19a3 3 0 0 1 3-3h13M9 8h8M9 12h6" stroke="currentColor" stroke-width="2" fill="none"/></svg>Справочник</button>
+  <button type="button" role="tab" aria-selected="false" data-v="vCards"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="4" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 8v11a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="2" fill="none"/></svg>Карточки</button>
+  <button type="button" role="tab" aria-selected="false" data-v="vFav"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L13 18.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Избранное</button>
+</nav>
+</div>
+
+<script>
+{
+const D=[
+['Активные клиенты','—','Клиенты, которые реально пользуются банком; с них банк зарабатывает.','Клиенты хотя бы с одной операцией за 30 или 90 дней'],
+['Антициклическая надбавка','CCyB','Буфер капитала, который ЦБ повышает при перегреве кредитования. В 2026 году — 0,5%.','Требование к Н1 += надбавка × RWA'],
+['Взвешенные по риску активы','RWA','Активы с поправкой на риск: рискованный кредит весит больше гособлигации. Знаменатель нормативов капитала.','Σ (актив × коэффициент риска)'],
+['Вероятность дефолта','PD','Шанс, что заёмщик перестанет платить в течение года.','Дефолты за год / заёмщики на начало года'],
+['Доля выдач с высоким ПДН','ПДН','Доля кредитов людям, у которых платежи съедают больше 50% или 80% дохода. Ограничена лимитами ЦБ.','Выдачи с ПДН > 50% (80%) / все выдачи'],
+['Доля комиссионных доходов','Fee ratio','Насколько банк зарабатывает на услугах, а не на процентах.','Чистый комиссионный доход / операционный доход'],
+['Доля проблемных кредитов','NPL','Доля кредитов, по которым платят с опозданием 90+ дней или признаны обесцененными.','Кредиты с просрочкой 90+ (стадия 3) / кредитный портфель'],
+['Доля текущих счетов','CASA','Доля почти бесплатных денег — остатков на текущих и карточных счетах.','Остатки на текущих и карточных счетах / средства клиентов'],
+['Доля потерь при дефолте','LGD','Какую часть долга банк потеряет, если заёмщик не заплатит, с учётом залога.','1 − взыскано / сумма под риском'],
+['Доход на клиента','ARPU','Сколько в среднем приносит один активный клиент.','Операционный доход / число активных клиентов'],
+['Доходность с поправкой на риск','RAROC','Окупает ли сделка или клиент капитал, отложенный под риск. Сравнивают с CoE.','(Доходы − расходы − EL) / экономический капитал'],
+['Достаточность базового капитала','Н1.1','Самая надёжная часть капитала к рисковым активам. Минимум 4,5%.','Базовый капитал / RWA × 100%'],
+['Достаточность основного капитала','Н1.2','Базовый капитал плюс бессрочные субординированные инструменты. Минимум 6%.','Основной капитал / RWA × 100%'],
+['Достаточность собственных средств','Н1.0','Главный норматив капитала: подушка против убытков. Минимум 8% плюс надбавки.','Собственный капитал / RWA × 100%'],
+['Долгосрочная ликвидность','Н4','Не финансирует ли банк длинные кредиты короткими деньгами. Максимум 120%.','Кредиты > 1 года / (капитал + обязательства > 1 года) × 100%'],
+['Индекс лояльности','NPS','Готовность клиентов рекомендовать банк.','% промоутеров (9–10) − % критиков (0–6)'],
+['Конверсия воронки','—','Сколько заявок доходит до выдачи кредита.','Выданные кредиты / заявки'],
+['Концентрация портфеля','Top-20','Зависимость от нескольких крупных заёмщиков.','Кредиты 20 крупнейших заёмщиков / корпоративный портфель'],
+['Коэффициент перехода просрочки','Roll rate','Какая доля просрочки «перекатывается» в следующую, более тяжёлую корзину.','Кредиты в корзине N+1 сейчас / кредиты в корзине N месяц назад'],
+['Коэффициент покрытия ликвидностью','LCR','Хватит ли ликвидных активов на 30 дней стресса. Для системно значимых банков (Н26/Н27), минимум 100%.','Высококачественные ликвидные активы / чистый отток за 30 дней'],
+['Коэффициент чистого стабильного фондирования','NSFR','Устойчивость пассивов на горизонте года. Для системно значимых банков (Н28/Н29), минимум 100%.','Доступное стабильное фондирование / требуемое стабильное фондирование'],
+['Кредиты к депозитам','LTD','Хватает ли своих депозитов на кредиты. Норма около 80–100%.','Кредиты клиентам / депозиты клиентов'],
+['Максимальный риск на заёмщика','Н6','Риск на одного заёмщика или группу. Максимум 25% капитала.','Требования к заёмщику (группе) / капитал × 100%'],
+['Максимальный риск на связанных лиц','Н25','Риск на лиц, связанных с банком. Максимум 20% капитала.','Требования к связанным лицам / капитал × 100%'],
+['Мгновенная ликвидность','Н2','Хватит ли денег на выплаты сегодня. Минимум 15%.','Высоколиквидные активы / обязательства до востребования × 100%'],
+['Надбавка за системную значимость','D-SIB','Дополнительный капитал для крупнейших банков. 1% RWA.','Требование к Н1 += 1% × RWA'],
+['Надбавка поддержания достаточности капитала','CCB','Постоянный буфер сверх минимума. Нарушение запрещает дивиденды и бонусы.','Требование к Н1 += 2,5% × RWA'],
+['Невнесение первого платежа','FPD','Ранний сигнал мошенничества и ошибок скоринга — виден за 1–2 месяца.','Кредиты без первого платежа / выданные кредиты'],
+['Ожидаемые потери','EL','Сколько банк в среднем потеряет по кредиту за год.','PD × LGD × EAD'],
+['Одобряемость','Approval rate','Баланс между ростом и риском в рознице.','Одобренные заявки / все заявки'],
+['Отношение расходов к доходам','CIR','Сколько копеек с рубля дохода уходит на содержание банка. Ниже 40% — отлично.','Операционные расходы / операционный доход'],
+['Отток клиентов','Churn','Скорость, с которой уходят клиенты.','Ушедшие за период / клиенты на начало периода'],
+['Ежемесячно (ежедневно) активные пользователи','MAU / DAU','Пульс мобильного приложения. DAU/MAU выше 40% — привычка.','Уникальные пользователи за месяц / за день'],
+['Пожизненная ценность клиента','LTV','Весь доход от клиента за время жизни в банке. Должен быть ≥ 3 × CAC.','Доход на клиента в год × срок жизни клиента (лет)'],
+['Покрытие резервами','Coverage','Готов ли банк к списанию плохих долгов. Норма — от 100%.','Резервы / проблемные кредиты'],
+['Продуктов на клиента','Cross-sell','Сколько продуктов держит клиент. С 3+ продуктами клиенты реже уходят.','Активные продукты / клиенты'],
+['Просрочка по поколениям','Vintage','Качество выдач каждого месяца без искажения от роста портфеля.','Просроченные кредиты поколения / выдачи этого поколения'],
+['Рентабельность активов','ROA','Как работает каждый рубль баланса. Обычно 1–2,5%.','Чистая прибыль / средние активы'],
+['Рентабельность капитала','ROE','Доходность для акционеров. Сильные банки — 20%+.','Чистая прибыль / средний собственный капитал = ROA × активы / капитал'],
+['Рентабельность взвешенных по риску активов','RORWA','Прибыль на рубль рисковых активов. Сравнивает бизнесы с разным риском.','Чистая прибыль / RWA'],
+['Срок принятия решения','Time-to-yes','Скорость ответа клиенту. В МСБ решает, к кому он уйдёт.','Дни от заявки до решения по кредиту'],
+['Стоимость капитала','CoE','Доходность, которую акционеры требуют за риск: планка для ROE.','Ставка ОФЗ + премия за риск акций'],
+['Стоимость привлечения клиента','CAC','Сколько стоит один новый клиент.','Расходы на привлечение / новые клиенты'],
+['Стоимость риска','CoR','Какую долю портфеля «съедают» потери за год. Обычно 1–2%.','Расходы на резервы за год / средний кредитный портфель'],
+['Стоимость фондирования','CoF','Сколько банк платит за привлечённые деньги.','Процентные расходы / средние процентные обязательства'],
+['Сумма под риском при дефолте','EAD','Сколько банк должен получить с заёмщика на момент дефолта, включая лимиты.','Остаток долга + ожидаемая выборка неиспользованного лимита'],
+['Текущая ликвидность','Н3','Хватит ли денег на выплаты в ближайший месяц. Минимум 50%.','Ликвидные активы / обязательства до 30 дней × 100%'],
+['Транзакционный доход','—','Доход корпоративного блока без затрат капитала: расчёты, эквайринг, ВЭД, валюта.','Комиссии по транзакциям / операционный доход блока'],
+['Трансфертное ценообразование','FTP','Внутренние ставки, по которым казначейство «покупает» и «продаёт» деньги блокам. Делит маржу честно.','Маржа блока = ставка клиента − FTP-ставка'],
+['Финансовый рычаг','Н1.4','Капитал ко всем активам без учёта риска. Минимум 3%.','Основной капитал / все активы и внебаланс × 100%'],
+['Чистая процентная маржа','NIM','Разница между ставками по кредитам и депозитам — основа выручки. Обычно 3–6%.','Чистый процентный доход / средние процентные активы'],
+['Экономическая добавленная стоимость','EVA','Прибыль сверх «арендной платы» акционерам за капитал. Минус — банк разрушает стоимость.','Чистая прибыль − капитал × CoE = (ROE − CoE) × капитал'],
+['Экономический капитал','EC','Капитал, который нужен, чтобы пережить неожиданные потери; знаменатель RAROC.','Оценка неожиданных потерь по внутренней модели банка']
+];
+const X={
+'CCyB':'Countercyclical Capital Buffer — антициклический буфер капитала',
+'RWA':'Risk-Weighted Assets — активы, взвешенные по риску',
+'PD':'Probability of Default — вероятность дефолта',
+'ПДН':'Показатель долговой нагрузки: ежемесячные платежи по всем кредитам / ежемесячный доход',
+'Fee ratio':'Fee Income Ratio — доля комиссионного дохода',
+'NPL':'Non-Performing Loans — неработающие (проблемные) кредиты',
+'CASA':'Current Account and Savings Account — текущие и сберегательные счета',
+'LGD':'Loss Given Default — потери при дефолте',
+'ARPU':'Average Revenue Per User — средний доход на клиента',
+'RAROC':'Risk-Adjusted Return on Capital — доходность капитала с поправкой на риск',
+'Н1.1':'Норматив достаточности базового капитала (Н — норматив Банка России)',
+'Н1.2':'Норматив достаточности основного капитала',
+'Н1.0':'Норматив достаточности собственных средств (капитала)',
+'Н4':'Норматив долгосрочной ликвидности',
+'NPS':'Net Promoter Score — индекс потребительской лояльности',
+'Top-20':'Двадцать крупнейших заёмщиков банка',
+'Roll rate':'Roll rate — коэффициент «перекатывания» (roll — катиться)',
+'LCR':'Liquidity Coverage Ratio — коэффициент покрытия ликвидностью. В России — норматив краткосрочной ликвидности: Н26 для банковской группы, Н27 для банка',
+'NSFR':'Net Stable Funding Ratio — коэффициент чистого стабильного фондирования. В России — норматив структурной ликвидности: Н28 для банковской группы, Н29 для банка',
+'LTD':'Loan-to-Deposit ratio — отношение кредитов к депозитам',
+'Н6':'Норматив максимального размера риска на одного заёмщика или группу связанных заёмщиков',
+'Н25':'Норматив максимального размера риска на связанное с банком лицо (группу связанных с банком лиц)',
+'Н2':'Норматив мгновенной ликвидности',
+'D-SIB':'Domestic Systemically Important Bank — системно значимый банк (в России СЗКО — системно значимая кредитная организация)',
+'CCB':'Capital Conservation Buffer — буфер поддержания (консервации) капитала',
+'FPD':'First Payment Default — дефолт по первому платежу (SPD — по второму, Second Payment Default)',
+'EL':'Expected Loss — ожидаемые потери',
+'Approval rate':'Approval rate — уровень одобрения заявок',
+'CIR':'Cost-to-Income Ratio — отношение расходов к доходам',
+'Churn':'Churn rate — коэффициент оттока клиентов',
+'MAU / DAU':'Monthly Active Users / Daily Active Users — активные пользователи за месяц / за день',
+'LTV':'Lifetime Value (или CLV, Customer Lifetime Value) — пожизненная ценность клиента. Не путать с LTV в ипотеке: Loan-to-Value — отношение кредита к стоимости залога',
+'Coverage':'NPL Coverage Ratio — коэффициент покрытия проблемных кредитов резервами',
+'Cross-sell':'Cross-selling — перекрёстные продажи',
+'Vintage':'Vintage analysis — анализ по поколениям выдач (vintage — урожай определённого года)',
+'ROA':'Return on Assets — рентабельность (доходность) активов',
+'ROE':'Return on Equity — рентабельность собственного капитала',
+'RORWA':'Return on Risk-Weighted Assets — рентабельность активов, взвешенных по риску',
+'Time-to-yes':'Time-to-yes — время до положительного решения («до да»)',
+'CoE':'Cost of Equity — стоимость собственного капитала',
+'CAC':'Customer Acquisition Cost — стоимость привлечения клиента',
+'CoR':'Cost of Risk — стоимость риска',
+'CoF':'Cost of Funds — стоимость фондирования',
+'EAD':'Exposure at Default — сумма под риском на момент дефолта',
+'Н3':'Норматив текущей ликвидности',
+'FTP':'Funds Transfer Pricing — трансфертное ценообразование фондирования',
+'Н1.4':'Норматив финансового рычага (leverage ratio)',
+'NIM':'Net Interest Margin — чистая процентная маржа',
+'EVA':'Economic Value Added — экономическая добавленная стоимость',
+'EC':'Economic Capital — экономический капитал'
+};
+
+for(const r of D)r.push(X[r[1]]||'');
+const G={'ROE':'Прибыльность','ROA':'Прибыльность','NIM':'Прибыльность','CIR':'Прибыльность','Fee ratio':'Прибыльность',
+'NPL':'Качество активов','Coverage':'Качество активов','CoR':'Качество активов',
+'Н1.0':'Капитал','Н1.1':'Капитал','Н1.2':'Капитал','Н1.4':'Капитал','RWA':'Капитал','CCyB':'Капитал','CCB':'Капитал','D-SIB':'Капитал',
+'Н2':'Ликвидность','Н3':'Ликвидность','Н4':'Ликвидность','LCR':'Ликвидность','NSFR':'Ликвидность','LTD':'Ликвидность','CoF':'Ликвидность',
+'Активные клиенты':'Клиенты','MAU / DAU':'Клиенты','NPS':'Клиенты','CAC':'Клиенты','LTV':'Клиенты','ARPU':'Клиенты','Cross-sell':'Клиенты','Churn':'Клиенты',
+'Approval rate':'Розница','Конверсия воронки':'Розница','FPD':'Розница','Vintage':'Розница','Roll rate':'Розница','ПДН':'Розница','CASA':'Розница',
+'Top-20':'Корпоративный блок','Н6':'Корпоративный блок','Н25':'Корпоративный блок','Транзакционный доход':'Корпоративный блок','Time-to-yes':'Корпоративный блок',
+'EVA':'Создание стоимости','RAROC':'Создание стоимости','RORWA':'Создание стоимости','CoE':'Создание стоимости','EC':'Создание стоимости','FTP':'Создание стоимости','EL':'Создание стоимости','PD':'Создание стоимости','LGD':'Создание стоимости','EAD':'Создание стоимости'};
+const items=D.map((r,i)=>({id:i,name:r[0],ab:r[1]==='—'?'':r[1],ex:r[2],f:r[3],full:r[4],g:G[r[1]]||G[r[0]]||'Прочее'}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let mode=load('kpiAppSort','name'),favs=new Set(load('kpiAppFav',[])),cur=null;
+const key=it=>mode==='abbr'&&it.ab?it.ab:it.name;
+const L=s=>{const c=s.charAt(0).toUpperCase();return /[0-9]/.test(c)?'#':c};
+const chev='<svg class="chev" width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const row=(it,q)=>`<button type="button" class="row" data-id="${it.id}"><span class="t">${hl(it.name,q)}${favs.has(it.id)?' <span class="star">★</span>':''}<small>${hl(it.g,q)}</small></span>${it.ab?`<span class="pill">${hl(it.ab,q)}</span>`:''}${chev}</button>`;
+
+const drawList=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const rows=items.filter(it=>!q||[it.name,it.ab,it.ex,it.f,it.full,it.g].join(' ').toLowerCase().includes(q)).sort((a,b)=>key(a).localeCompare(key(b),'ru',{sensitivity:'base'}));
+ const gs=[];for(const it of rows){const l=L(key(it));let g=gs.at(-1);if(!g||g.l!==l){g={l,a:[]};gs.push(g)}g.a.push(it)}
+ $('list').innerHTML=gs.length?gs.map(g=>`<div class="sec" id="s-${g.l.charCodeAt(0)}">${esc(g.l)}</div><div class="group">${g.a.map(it=>row(it,q)).join('')}</div>`).join(''):'<p class="empty">Ничего не найдено</p>';
+ $('idx').innerHTML=q?'':gs.map(g=>`<button type="button" data-l="${g.l.charCodeAt(0)}">${esc(g.l)}</button>`).join('');
+ $('sName').setAttribute('aria-pressed',mode==='name');$('sAbbr').setAttribute('aria-pressed',mode==='abbr');
+};
+const drawFav=()=>{const a=items.filter(it=>favs.has(it.id)).sort((x,y)=>x.name.localeCompare(y.name,'ru'));$('favList').innerHTML=a.length?`<div class="group" style="margin-right:16px">${a.map(it=>row(it,'')).join('')}</div>`:'<p class="empty">Здесь появятся показатели, отмеченные звёздочкой.<br>Откройте любой показатель и нажмите «В избранное».</p>'};
+
+const open=id=>{cur=items[id];$('sbody').innerHTML=`${cur.ab?`<div class="sabbr">${esc(cur.ab)}</div>`:''}<h2 class="sname" id="sName2">${esc(cur.name)}</h2>${cur.full?`<p class="sfull">${esc(cur.full)}</p>`:''}<span class="tag">${esc(cur.g)}</span><div class="blk"><h3>Что показывает</h3><p>${esc(cur.ex)}</p></div><div class="blk f"><h3>Формула</h3><p>${esc(cur.f)}</p></div>`;setFavBtn();$('dim').classList.add('on');$('sheet').classList.add('on');$('close').focus()};
+const close=()=>{$('dim').classList.remove('on');$('sheet').classList.remove('on')};
+const setFavBtn=()=>{const on=favs.has(cur.id);$('fav').textContent=on?'★ В избранном':'☆ В избранное';$('fav').setAttribute('aria-pressed',on)};
+$('fav').addEventListener('click',()=>{favs.has(cur.id)?favs.delete(cur.id):favs.add(cur.id);save('kpiAppFav',[...favs]);setFavBtn();drawList();drawFav()});
+$('close').addEventListener('click',close);$('dim').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(cur.f);$('copy').textContent='Скопировано'}catch(e){$('copy').textContent='Не удалось скопировать'}setTimeout(()=>$('copy').textContent='Скопировать формулу',1400)});
+document.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)open(Number(r.dataset.id));const b=e.target.closest('.idx button');if(b){const el=$('s-'+b.dataset.l);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})}});
+$('q').addEventListener('input',drawList);
+$('sName').addEventListener('click',()=>{mode='name';save('kpiAppSort',mode);drawList()});
+$('sAbbr').addEventListener('click',()=>{mode='abbr';save('kpiAppSort',mode);drawList()});
+
+const tabs=[...document.querySelectorAll('.tabs button')];
+const show=v=>{for(const t of tabs)t.setAttribute('aria-selected',t.dataset.v===v);for(const id of ['vList','vCards','vFav'])$(id).hidden=id!==v;$('idx').style.display=v==='vList'?'':'none';if(v==='vFav')drawFav();window.scrollTo(0,0);save('kpiAppTab',v)};
+for(const t of tabs)t.addEventListener('click',()=>show(t.dataset.v));
+
+const groups=['Все','Прибыльность','Качество активов','Капитал','Ликвидность','Клиенты','Розница','Корпоративный блок','Создание стоимости'];
+let deckG='Все',deck=[],known=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const buildDeck=()=>{deck=shuffle(items.filter(it=>it.ab&&(deckG==='Все'||it.g===deckG)));known=0;$('chips').innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===deckG}" data-g="${esc(g)}">${esc(g)}</button>`).join('');drawCard()};
+const drawCard=()=>{const c=$('card');c.classList.remove('flip');const it=deck[0];
+ if(!it){$('front').innerHTML='<div class="big">Готово</div><div class="hint">Все карточки этого раздела пройдены. Коснитесь, чтобы начать заново.</div>';$('back').innerHTML='';}
+ else{$('front').innerHTML=`<div class="big">${esc(it.ab)}</div><div class="hint">${esc(it.g)} · коснитесь, чтобы проверить</div>`;$('back').innerHTML=`<h2>${esc(it.name)}</h2>${it.full?`<div class="full">${esc(it.full)}</div>`:''}<p>${esc(it.ex)}</p><div class="fx">${esc(it.f)}</div>`}
+ $('pLeft').textContent='Осталось: '+deck.length;$('pKnown').textContent='Знаю: '+known;
+ $('know').disabled=$('again').disabled=!it};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){deckG=b.dataset.g;buildDeck()}});
+const flip=()=>{if(!deck.length){buildDeck();return}$('card').classList.toggle('flip')};
+$('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+$('know').addEventListener('click',()=>{deck.shift();known++;drawCard()});
+$('again').addEventListener('click',()=>{deck.push(deck.shift());drawCard()});
+
+drawList();buildDeck();show(load('kpiAppTab','vList'));
+}
+</script>
+</body>
+</html>
